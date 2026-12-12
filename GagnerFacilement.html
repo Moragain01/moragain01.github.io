@@ -2,77 +2,112 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Moragain — Gagne facilement</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  
+  /* On bloque le scroll de la page principale */
   body {
-    font-family: 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(135deg, #1e3c72, #2a5298);
-    min-height: 100vh;
+    height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center; /* Centre la carte au milieu de l'écran */
-    padding: 15px;
-    color: #333;
+    align-items: center;
+    overflow: hidden; /* Empêche le défilement */
+    padding: 10px;
   }
   
   .app-container {
     width: 100%;
-    max-width: 450px;
+    max-width: 400px;
     background: #fff;
     border-radius: 20px;
-    overflow: hidden;
     box-shadow: 0 15px 35px rgba(0,0,0,0.3);
     position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Hauteur fixe pour éviter que ça bouge */
+    height: 600px; 
+    max-height: 90vh; 
   }
 
   /* En-tête avec le compteur */
   .header {
     background: #2a5298;
     color: #fff;
-    padding: 20px;
+    padding: 20px 15px;
     text-align: center;
-    border-bottom: 3px solid #1e3c72;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    position: relative;
+    z-index: 10;
   }
-  .header h1 { font-size: 1.5em; margin-bottom: 5px; }
+  .header h1 { font-size: 1.3em; margin-bottom: 5px; font-weight: 600; }
+  
+  .compteur-container {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    position: relative;
+  }
   .compteur {
-    font-size: 2.2em;
-    font-weight: bold;
-    color: #ffd700; /* Couleur or pour l'argent */
+    font-size: 2.8em;
+    font-weight: 900;
+    color: #ffd700; /* Or */
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    display: inline-block;
   }
-  .compteur span { font-size: 0.5em; color: #ddd; }
+  .compteur span { font-size: 0.4em; color: #ddd; margin-left: 5px; }
+
+  /* Animation quand l'argent augmente */
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); color: #fff; }
+    100% { transform: scale(1); }
+  }
+  .animate-pop { animation: pop 0.4s ease-out; }
+
+  /* Texte flottant "+1000 Ar" */
+  .floating-gain {
+    position: absolute;
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 1.5em;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -60px); }
+  }
+  .show-floating { animation: floatUp 1s ease-out forwards; }
 
   /* Barre de progression */
-  .progress-container {
-    width: 100%;
-    height: 6px;
-    background: #e0e0e0;
-  }
-  .progress-bar {
-    height: 100%;
-    background: #27ae60;
-    width: 0%;
-    transition: width 0.4s ease;
-  }
+  .progress-container { width: 100%; height: 5px; background: #e0e0e0; }
+  .progress-bar { height: 100%; background: #27ae60; width: 0%; transition: width 0.4s ease; }
 
-  /* Conteneur des diapositives */
+  /* Zone des diapositives */
   .slides-wrapper {
     position: relative;
-    padding: 30px 20px;
-    min-height: 320px;
+    flex: 1; /* Prend tout l'espace restant */
     overflow: hidden;
   }
 
   .slide {
     position: absolute;
-    top: 30px;
-    left: 20px;
-    right: 20px;
+    top: 0; left: 0; width: 100%; height: 100%;
+    padding: 25px 20px;
     opacity: 0;
     visibility: hidden;
-    transform: translateX(50px); /* Effet de glissement */
+    transform: translateX(30px);
     transition: all 0.4s ease-in-out;
+    display: flex;
+    flex-direction: column;
   }
 
   .slide.active {
@@ -81,51 +116,46 @@
     transform: translateX(0);
   }
 
-  .slide h2 { font-size: 1.2em; margin-bottom: 15px; color: #333; }
-  .slide .gain { color: #27ae60; font-size: 0.9em; float: right; }
+  .slide h2 { font-size: 1.15em; margin-bottom: 15px; color: #333; display: flex; justify-content: space-between; align-items: center; }
+  .gain-label { color: #27ae60; font-size: 0.9em; background: #e8f8f5; padding: 3px 8px; border-radius: 10px; }
   
-  input, .vote-options label {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 2px solid #eee;
-    border-radius: 10px;
-    font-size: 1em;
-    outline: none;
-    transition: 0.3s;
+  /* Champs de saisie */
+  input[type="text"], input[type="tel"] {
+    width: 100%; padding: 12px; margin-bottom: 12px;
+    border: 2px solid #eee; border-radius: 10px; font-size: 1em; outline: none;
   }
-  input:focus { border-color: #2a5298; }
+  input[type="text"]:focus, input[type="tel"]:focus { border-color: #2a5298; }
 
+  /* Options de vote */
+  .vote-options { display: flex; flex-direction: column; gap: 10px; }
   .vote-options label {
-    display: block;
-    background: #f9f9f9;
-    cursor: pointer;
-    font-weight: 500;
+    padding: 12px; border: 2px solid #eee; border-radius: 10px;
+    background: #f9f9f9; font-size: 1em; font-weight: 500; cursor: pointer;
+    display: flex; align-items: center;
   }
   .vote-options label:hover { border-color: #2a5298; }
-  .vote-options input { margin-right: 10px; width: auto; }
+  .vote-options input { margin-right: 10px; transform: scale(1.3); }
 
+  /* Boutons */
   button.action-btn {
-    width: 100%;
-    padding: 15px;
-    background: #27ae60;
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    font-size: 1.1em;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
+    width: 100%; padding: 15px; background: #27ae60; color: #fff;
+    border: none; border-radius: 10px; font-size: 1.05em; font-weight: bold;
+    cursor: pointer; margin-top: auto; /* Pousse le bouton en bas */
     transition: 0.2s;
   }
   button.action-btn:hover { background: #219653; }
-  
   button.facebook-btn { background: #1877F2; }
   button.facebook-btn:hover { background: #145dbf; }
 
-  /* Styles spécifiques pour la fin */
-  .final-text { text-align: center; margin-bottom: 20px; }
-  .final-text h2 { color: #27ae60; font-size: 1.8em; margin-bottom: 10px; }
+  /* Écran final */
+  .final-content { text-align: center; margin-top: 20px; display: flex; flex-direction: column; align-items: center; }
+  .final-content h2 { font-size: 2.5em; color: #27ae60; margin-bottom: 10px; }
+  .final-content p { font-size: 1.1em; color: #555; margin-bottom: 20px; }
+  .final-link {
+    display: block; width: 100%; padding: 15px; background: #ffd700; color: #1e3c72;
+    text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 1.1em;
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+  }
 </style>
 </head>
 <body>
@@ -134,7 +164,10 @@
   
   <div class="header">
     <h1>💰 Moragain</h1>
-    <div class="compteur"><span id="total">0</span> Ar</div>
+    <div class="compteur-container">
+      <div class="compteur" id="total-display"><span id="total">0</span> <span>Ar</span></div>
+      <div class="floating-gain" id="floating-gain"></div>
+    </div>
   </div>
 
   <div class="progress-container">
@@ -143,56 +176,56 @@
 
   <div class="slides-wrapper">
     
-    <!-- DIAPOSITIVE 1 : PROFIL -->
+    <!-- ÉTAPE 1 -->
     <div class="slide active" id="slide1">
-      <h2>Étape 1 : Ton profil <span class="gain">+1000 Ar</span></h2>
+      <h2>Étape 1 : Profil <span class="gain-label">+1000 Ar</span></h2>
       <input type="text" id="nom" placeholder="Nom complet">
       <input type="tel" id="tel" placeholder="Numéro de téléphone">
       <input type="text" id="ville" placeholder="Ville">
-      <button class="action-btn" onclick="nextStep(2, 'profil')">Valider et Continuer</button>
+      <button class="action-btn" onclick="nextStep(2, 'profil', 1000)">Valider et Continuer</button>
     </div>
 
-    <!-- DIAPOSITIVE 2 : VOTE 1 -->
+    <!-- ÉTAPE 2 -->
     <div class="slide" id="slide2">
-      <h2>Étape 2 : Vote 1 <span class="gain">+1000 Ar</span></h2>
-      <p style="margin-bottom:15px; font-size:0.9em; color:#666;">Quel opérateur préfères-tu ?</p>
+      <h2>Étape 2 : Vote 1 <span class="gain-label">+1000 Ar</span></h2>
       <div class="vote-options">
         <label><input type="radio" name="vote1" value="Telma"> Telma</label>
         <label><input type="radio" name="vote1" value="Orange"> Orange</label>
         <label><input type="radio" name="vote1" value="Airtel"> Airtel</label>
         <label><input type="radio" name="vote1" value="Autre"> Autre</label>
       </div>
-      <button class="action-btn" onclick="nextStep(3, 'vote1')">Voter et Continuer</button>
+      <button class="action-btn" onclick="nextStep(3, 'vote1', 1000)">Voter et Continuer</button>
     </div>
 
-    <!-- DIAPOSITIVE 3 : VOTE 2 -->
+    <!-- ÉTAPE 3 -->
     <div class="slide" id="slide3">
-      <h2>Étape 3 : Vote 2 <span class="gain">+1000 Ar</span></h2>
-      <p style="margin-bottom:15px; font-size:0.9em; color:#666;">Quel réseau social utilises-tu le plus ?</p>
+      <h2>Étape 3 : Vote 2 <span class="gain-label">+1000 Ar</span></h2>
       <div class="vote-options">
         <label><input type="radio" name="vote2" value="Facebook"> Facebook</label>
         <label><input type="radio" name="vote2" value="WhatsApp"> WhatsApp</label>
         <label><input type="radio" name="vote2" value="TikTok"> TikTok</label>
         <label><input type="radio" name="vote2" value="Messenger"> Messenger</label>
       </div>
-      <button class="action-btn" onclick="nextStep(4, 'vote2')">Voter et Continuer</button>
+      <button class="action-btn" onclick="nextStep(4, 'vote2', 1000)">Voter et Continuer</button>
     </div>
 
-    <!-- DIAPOSITIVE 4 : FACEBOOK -->
+    <!-- ÉTAPE 4 -->
     <div class="slide" id="slide4">
-      <h2>Étape 4 : Suivre la page <span class="gain">+2000 Ar</span></h2>
-      <p style="margin-bottom:20px; font-size:0.95em; color:#666; text-align:center;">
-        Suis notre page Facebook pour débloquer le gain final de 5000 Ar.
+      <h2>Étape 4 : Facebook <span class="gain-label">+2000 Ar</span></h2>
+      <p style="margin-bottom:15px; color:#555; font-size:0.95em; text-align:center;">
+        Suis notre page Facebook pour débloquer le gain final.
       </p>
-      <button class="action-btn facebook-btn" onclick="suivrePage()">📘 Suivre la page Facebook</button>
-      <button class="action-btn" id="btnJaiSuivi" style="display:none;" onclick="nextStep(5, 'suivi')">✅ J'ai suivi, valider</button>
+      <button class="action-btn facebook-btn" onclick="suivrePage()">📘 Suivre la page</button>
+      <button class="action-btn" id="btnJaiSuivi" style="display:none; margin-top:10px;" onclick="nextStep(5, 'suivi', 2000)">✅ J'ai suivi</button>
     </div>
 
-    <!-- DIAPOSITIVE 5 : FINAL -->
-    <div class="slide final-text" id="slide5">
-      <h2>🎉 Félicitations !</h2>
-      <p style="margin-bottom:25px; color:#555;">Tu as gagné <strong>5000 Ar</strong>.<br>Clique ci-dessous pour réclamer ton gain.</p>
-      <a href="⬅️ À REMPLACER : TON LIEN DE FORMULAIRE" target="_blank" style="display:block; padding:15px; background:#2a5298; color:#fff; text-decoration:none; border-radius:10px; font-weight:bold; font-size:1.1em;">Réclamer mon gain</a>
+    <!-- ÉTAPE 5 : FINAL -->
+    <div class="slide" id="slide5">
+      <div class="final-content">
+        <h2>🎉 Bravo !</h2>
+        <p>Tu as gagné <strong>5000 Ar</strong>.<br>Clique ci-dessous pour réclamer ton gain.</p>
+        <a href="⬅️ À REMPLACER : TON LIEN DE FORMULAIRE" target="_blank" class="final-link">Réclamer mon gain</a>
+      </div>
     </div>
 
   </div>
@@ -204,20 +237,37 @@ const LIEN_FACEBOOK = "⬅️ À REMPLACER : LIEN DE TA PAGE FACEBOOK";
 const LIEN_FORMULAIRE = "⬅️ À REMPLACER : TON LIEN DE FORMULAIRE";
 // ===========================
 
-const GAINS = { 1: 1000, 2: 1000, 3: 1000, 4: 2000 };
 let totalGains = 0;
 let etapeActuelle = 1;
 
 function updateProgress() {
-  // On a 5 diapositives, la progression va de 0% à 100%
   const pourcentage = ((etapeActuelle - 1) / 4) * 100;
   document.getElementById('progress').style.width = pourcentage + '%';
 }
 
-function nextStep(nextSlide, validationType) {
+function animerGain(montant) {
+  // Met à jour le texte
+  totalGains += montant;
+  const totalEl = document.getElementById('total');
+  totalEl.textContent = totalGains;
+
+  // Animation "Pop" sur le compteur
+  const compteurDisplay = document.getElementById('total-display');
+  compteurDisplay.classList.remove('animate-pop');
+  void compteurDisplay.offsetWidth; // Astuce pour relancer l'animation
+  compteurDisplay.classList.add('animate-pop');
+
+  // Animation du texte flottant
+  const floatingEl = document.getElementById('floating-gain');
+  floatingEl.textContent = "+" + montant + " Ar";
+  floatingEl.classList.remove('show-floating');
+  void floatingEl.offsetWidth;
+  floatingEl.classList.add('show-floating');
+}
+
+function nextStep(nextSlide, validationType, montant) {
   let estValide = false;
 
-  // Vérifications selon l'étape
   if (validationType === 'profil') {
     const nom = document.getElementById('nom').value.trim();
     const tel = document.getElementById('tel').value.trim();
@@ -234,19 +284,15 @@ function nextStep(nextSlide, validationType) {
     else alert("Choisis un réseau social.");
   }
   else if (validationType === 'suivi') {
-    estValide = true; // Pas de vérification réelle possible
+    estValide = true;
   }
 
-  // Si c'est valide, on passe à la suite
   if (estValide) {
-    // Ajouter l'argent
-    totalGains += GAINS[etapeActuelle];
-    document.getElementById('total').textContent = totalGains;
+    // Lancer l'animation d'argent
+    animerGain(montant);
 
-    // Cacher la diapo actuelle
+    // Changer de diapositive
     document.getElementById('slide' + etapeActuelle).classList.remove('active');
-    
-    // Mettre à jour l'étape et afficher la suivante
     etapeActuelle = nextSlide;
     document.getElementById('slide' + etapeActuelle).classList.add('active');
     
@@ -256,11 +302,9 @@ function nextStep(nextSlide, validationType) {
 
 function suivrePage() {
   window.open(LIEN_FACEBOOK, '_blank');
-  // Affiche le bouton "J'ai suivi" une fois qu'il a cliqué
   document.getElementById('btnJaiSuivi').style.display = 'block';
 }
 
-// Initialiser le lien du formulaire au chargement
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('#slide5 a').href = LIEN_FORMULAIRE;
   updateProgress();
