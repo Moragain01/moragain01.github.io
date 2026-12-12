@@ -14,20 +14,18 @@
   }
   
   :root {
-    /* Palette de ton logo */
-    --teal-dark: #0f766e;     /* Vert-bleu sombre */
-    --teal-main: #0d9488;     /* Vert-bleu principal */
-    --teal-light: #14b8a6;    /* Vert-bleu clair */
-    --blue-main: #0284c7;     /* Bleu de ton logo */
-    --gold: #eab308;          /* Or des pièces */
-    --gold-light: #fde047;    /* Or clair */
+    --teal-dark: #0f766e;
+    --teal-main: #0d9488;
+    --teal-light: #14b8a6;
+    --blue-main: #0284c7;
+    --gold: #eab308;
+    --gold-light: #fde047;
     --text-light: #f8fafc;
     --text-muted: #94a3b8;
   }
   
-  /* Le fond de base de toute la page */
   body {
-    background-color: #0f172a; /* Secours sombre */
+    background-color: #0f172a;
     height: 100vh;
     display: flex;
     justify-content: center;
@@ -36,16 +34,12 @@
     padding: 0;
   }
   
-  /* Le conteneur principal qui prend TOUT l'écran et TOUTES les couleurs */
   .app-container {
     width: 100%;
     max-width: 420px;
     height: 100vh;
     max-height: 900px;
-    
-    /* Le fameux dégradé de ton logo sur tout le fond */
     background: linear-gradient(135deg, #0f766e 0%, #0d9488 40%, #0284c7 100%);
-    
     position: relative;
     display: flex;
     flex-direction: column;
@@ -59,7 +53,7 @@
 
   /* --- EN-TÊTE --- */
   .header {
-    background: rgba(0, 0, 0, 0.2); /* Fond légèrement assombri pour détacher l'en-tête */
+    background: rgba(0, 0, 0, 0.2);
     padding: 25px 20px 20px 20px;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
@@ -165,8 +159,8 @@
     position: relative; 
     flex: 1; 
     overflow: hidden; 
-    padding: 20px 0; 
-    max-height: 600px; 
+    /* On ajoute un padding en bas pour que le bouton ne soit pas collé au bord du téléphone */
+    padding: 20px 0 40px 0; 
     margin: auto 0; 
   }
   
@@ -179,36 +173,49 @@
   }
   .slide.active { opacity: 1; visibility: visible; transform: translateX(0); }
 
-  /* --- ACCUEIL --- */
-  .welcome-slide { justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
+  /* --- ACCUEIL (Corrigé pour remonter le bouton) --- */
+  .welcome-slide { 
+    justify-content: center; /* Centre le contenu verticalement */
+    align-items: center; 
+    text-align: center; 
+    padding: 0 20px; 
+  }
+  
   .welcome-slide img {
-    width: 140px; height: auto; border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4); margin-bottom: 25px;
+    width: 130px; height: auto; border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4); margin-bottom: 15px;
     animation: pulseLogo 3s ease-in-out infinite;
   }
   @keyframes pulseLogo { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
   
   .welcome-slide h1 {
-    font-size: 2.5em; color: #ffffff;
+    font-size: 2.2em; color: #ffffff;
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    font-weight: 900; margin-bottom: 20px; letter-spacing: 1px;
+    font-weight: 900; margin-bottom: 15px; letter-spacing: 1px;
   }
   
-  /* Le texte de présentation en mode "Verre" */
   .welcome-text {
     color: #e2e8f0;
-    font-size: 1.05em;
-    line-height: 1.6;
-    margin-bottom: 35px;
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 25px; /* Réduit l'espace sous le texte */
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 20px;
+    padding: 15px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
   }
   .welcome-text strong { color: var(--gold-light); }
+
+  /* --- BOUTON COMMENCER (Remonté) --- */
+  .welcome-slide button.action-btn {
+    margin-top: 0; /* Plus d'espace automatique */
+    margin-bottom: 20px; /* Laisse de l'espace sous le bouton */
+    position: relative;
+    z-index: 50; /* S'assure que le bouton est cliquable */
+  }
 
   /* --- TITRES DES ETAPES --- */
   .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 5px; }
@@ -219,7 +226,7 @@
     padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
   }
   
-  /* --- CHAMPS DE SAISIE (Verre) --- */
+  /* --- CHAMPS DE SAISIE --- */
   .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
   input[type="text"], input[type="tel"] {
     width: 100%; padding: 16px; 
@@ -238,7 +245,7 @@
   .error-msg { color: #fca5a5; font-size: 0.85em; font-weight: 700; margin-top: 5px; margin-left: 5px; display: none; }
   .error-msg.show { display: block; }
 
-  /* --- VOTES (Verre) --- */
+  /* --- VOTES --- */
   .vote-options { display: flex; flex-direction: column; gap: 12px; }
   .vote-options input[type="radio"] { display: none; }
   .vote-options label {
@@ -272,11 +279,11 @@
   .vote-error { color: #fca5a5; font-size: 0.9em; font-weight: 700; margin-top: 10px; text-align: center; display: none; }
   .vote-error.show { display: block; animation: pop 0.3s; }
 
-  /* --- BOUTONS --- */
+  /* --- BOUTONS NORMAUX --- */
   button.action-btn {
     width: 100%; padding: 18px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
-    color: #0f172a; /* Texte sombre sur bouton doré pour un max de contraste */
+    color: #0f172a; 
     border: none; border-radius: 16px; font-size: 1.15em; font-weight: 900;
     cursor: pointer; margin-top: 25px; transition: all 0.3s;
     box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6);
@@ -326,9 +333,8 @@
 
   <div class="slides-wrapper">
     
-    <!-- ACCUEIL -->
     <div class="slide active welcome-slide" id="slide0">
-      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="MoraGain Logo" onerror="this.src='https://via.placeholder.com/140x140/0f766e/ffffff?text=Logo'">
+      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="MoraGain Logo" onerror="this.src='https://via.placeholder.com/130x130/0f766e/ffffff?text=Logo'">
       <h1>MoraGain</h1>
       
       <div class="welcome-text">
@@ -336,10 +342,9 @@
         Gagnez de l'argent simplement en <strong>votant</strong> pour vos opérateurs et en accomplissant de petites <strong>tâches quotidiennes</strong>. 
       </div>
       
-      <button class="action-btn" onclick="demarrer()" style="margin-top: 0;">Commencer à gagner</button>
+      <button class="action-btn" onclick="demarrer()">Commencer à gagner</button>
     </div>
 
-    <!-- ETAPE 1 -->
     <div class="slide" id="slide1">
       <div class="slide-header">
         <h2>Ton Profil</h2> 
@@ -364,7 +369,6 @@
       <button class="action-btn" onclick="nextStep(2, 'profil', 1000)">Valider</button>
     </div>
 
-    <!-- ETAPE 2 -->
     <div class="slide" id="slide2">
       <div class="slide-header">
         <h2>Vote 1</h2> 
@@ -381,7 +385,6 @@
       <button class="action-btn" onclick="nextStep(3, 'vote1', 1000)">Voter</button>
     </div>
 
-    <!-- ETAPE 3 -->
     <div class="slide" id="slide3">
       <div class="slide-header">
         <h2>Vote 2</h2> 
@@ -398,7 +401,6 @@
       <button class="action-btn" onclick="nextStep(4, 'vote2', 1000)">Voter</button>
     </div>
 
-    <!-- ETAPE 4 -->
     <div class="slide" id="slide4">
       <div class="slide-header">
         <h2>Facebook</h2> 
@@ -411,7 +413,6 @@
       <button class="action-btn" id="btnJaiSuivi" style="display:none; margin-top:15px;" onclick="nextStep(5, 'suivi', 2000)">✅ J'ai suivi</button>
     </div>
 
-    <!-- ETAPE 5 : FINAL -->
     <div class="slide" id="slide5">
       <div class="final-content">
         <div class="icon">🎉</div>
@@ -438,9 +439,14 @@ document.getElementById('tel').addEventListener('input', function (e) {
 });
 
 function demarrer() {
+  // On cache l'accueil
+  document.getElementById('slide0').classList.remove('active');
+  
+  // On affiche l'en-tête (qui était caché) avec une petite animation
   document.getElementById('main-header').classList.remove('hidden');
   document.getElementById('progress-container').classList.remove('hidden');
-  document.getElementById('slide0').classList.remove('active');
+  
+  // On passe à l'étape 1
   etapeActuelle = 1;
   document.getElementById('slide1').classList.add('active');
   updateProgress();
@@ -527,3 +533,16 @@ function nextStep(nextSlide, validationType, montant) {
     updateProgress();
   }
 }
+
+function suivrePage() {
+  window.open(LIEN_FACEBOOK, '_blank');
+  document.getElementById('btnJaiSuivi').style.display = 'block';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#slide5 a').href = LIEN_FORMULAIRE;
+});
+</script>
+
+</body>
+</html>
