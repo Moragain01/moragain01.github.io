@@ -159,7 +159,6 @@
     position: relative; 
     flex: 1; 
     overflow: hidden; 
-    /* On ajoute un padding en bas pour que le bouton ne soit pas collé au bord du téléphone */
     padding: 20px 0 40px 0; 
     margin: auto 0; 
   }
@@ -173,49 +172,31 @@
   }
   .slide.active { opacity: 1; visibility: visible; transform: translateX(0); }
 
-  /* --- ACCUEIL (Corrigé pour remonter le bouton) --- */
-  .welcome-slide { 
-    justify-content: center; /* Centre le contenu verticalement */
-    align-items: center; 
-    text-align: center; 
-    padding: 0 20px; 
-  }
-  
+  /* --- ACCUEIL --- */
+  .welcome-slide { justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
   .welcome-slide img {
     width: 130px; height: auto; border-radius: 24px;
     box-shadow: 0 20px 40px rgba(0,0,0,0.4); margin-bottom: 15px;
     animation: pulseLogo 3s ease-in-out infinite;
   }
   @keyframes pulseLogo { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-  
   .welcome-slide h1 {
     font-size: 2.2em; color: #ffffff;
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     font-weight: 900; margin-bottom: 15px; letter-spacing: 1px;
   }
-  
   .welcome-text {
     color: #e2e8f0;
     font-size: 0.95em;
     line-height: 1.5;
-    margin-bottom: 25px; /* Réduit l'espace sous le texte */
+    margin-bottom: 25px;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     padding: 15px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
   }
   .welcome-text strong { color: var(--gold-light); }
-
-  /* --- BOUTON COMMENCER (Remonté) --- */
-  .welcome-slide button.action-btn {
-    margin-top: 0; /* Plus d'espace automatique */
-    margin-bottom: 20px; /* Laisse de l'espace sous le bouton */
-    position: relative;
-    z-index: 50; /* S'assure que le bouton est cliquable */
-  }
 
   /* --- TITRES DES ETAPES --- */
   .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 5px; }
@@ -226,7 +207,7 @@
     padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
   }
   
-  /* --- CHAMPS DE SAISIE --- */
+  /* --- CHAMPS --- */
   .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
   input[type="text"], input[type="tel"] {
     width: 100%; padding: 16px; 
@@ -263,8 +244,7 @@
     margin-right: 15px; display: inline-block; position: relative; transition: all 0.3s;
   }
   .vote-options input[type="radio"]:checked + .radio-custom { 
-    border-color: var(--gold-light); 
-    background: var(--gold-light);
+    border-color: var(--gold-light); background: var(--gold-light);
   }
   .vote-options input[type="radio"]:checked + .radio-custom::after {
     content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -272,14 +252,13 @@
   }
   .vote-options input[type="radio"]:checked ~ span { color: var(--gold-light); }
   .vote-options label:has(input[type="radio"]:checked) { 
-    border-color: var(--gold-light); 
-    background: rgba(234, 179, 8, 0.15); 
+    border-color: var(--gold-light); background: rgba(234, 179, 8, 0.15); 
   }
   
   .vote-error { color: #fca5a5; font-size: 0.9em; font-weight: 700; margin-top: 10px; text-align: center; display: none; }
   .vote-error.show { display: block; animation: pop 0.3s; }
 
-  /* --- BOUTONS NORMAUX --- */
+  /* --- BOUTONS --- */
   button.action-btn {
     width: 100%; padding: 18px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
@@ -297,19 +276,78 @@
     box-shadow: 0 10px 25px -5px rgba(24, 119, 242, 0.6); 
   }
 
-  /* --- FINAL --- */
+  /* --- ÉCRAN FINAL --- */
   .final-content { text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-bottom: 20px; }
-  .final-content .icon { font-size: 4.5em; margin-bottom: 15px; animation: pop 1s infinite alternate; text-shadow: 0 10px 20px rgba(0,0,0,0.3);}
-  .final-content h2 { font-size: 2.5em; color: #ffffff; margin-bottom: 10px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
-  .final-content p { font-size: 1.1em; color: #e2e8f0; margin-bottom: 30px; line-height: 1.6;}
-  .final-link {
+  .final-content .icon { font-size: 4.5em; margin-bottom: 10px; animation: pop 1s infinite alternate; text-shadow: 0 10px 20px rgba(0,0,0,0.3);}
+  .final-content h2 { font-size: 2.2em; color: var(--gold-light); margin-bottom: 10px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
+  
+  .receipt-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 25px 20px;
+    margin: 15px 0;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  }
+  
+  .receipt-box p { font-size: 1.05em; color: #f8fafc; margin-bottom: 10px; line-height: 1.5; }
+  
+  .receipt-amount { 
+    font-size: 2.2em; 
+    font-weight: 900; 
+    color: var(--gold-light); 
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  
+  .receipt-number {
+    font-size: 1.2em;
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(0,0,0,0.2);
+    padding: 10px 15px;
+    border-radius: 10px;
+    display: inline-block;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+
+  .receipt-warning { 
+    font-size: 0.85em; 
+    color: #fca5a5; 
+    margin-top: 5px; 
+    margin-bottom: 15px;
+    line-height: 1.5;
+    text-align: left;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  /* BOUTONS FINAUX */
+  .final-btn {
     display: block; width: 100%; padding: 18px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
-    color: #0f172a; text-decoration: none; border-radius: 16px; font-weight: 900; 
-    font-size: 1.15em; box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6); 
+    color: #0f172a; border: none; border-radius: 16px; font-weight: 900; 
+    font-size: 1.1em; box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6); 
     transition: all 0.3s; text-transform: uppercase;
+    cursor: pointer;
   }
-  .final-link:active { transform: translateY(2px) scale(0.98); box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4); }
+  .final-btn:active { transform: translateY(2px) scale(0.98); box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4); }
+
+  .reset-btn {
+    display: block; width: 100%; padding: 15px; 
+    background: rgba(255, 255, 255, 0.1); 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    color: #ffffff; border-radius: 16px; font-weight: 700; 
+    font-size: 0.95em; transition: all 0.3s;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  .reset-btn:active { background: rgba(255, 255, 255, 0.2); transform: scale(0.98); }
 </style>
 </head>
 <body>
@@ -336,12 +374,10 @@
     <div class="slide active welcome-slide" id="slide0">
       <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="MoraGain Logo" onerror="this.src='https://via.placeholder.com/130x130/0f766e/ffffff?text=Logo'">
       <h1>MoraGain</h1>
-      
       <div class="welcome-text">
         La plateforme n°1 à Madagascar qui vous rémunère pour vos actions.<br><br>
         Gagnez de l'argent simplement en <strong>votant</strong> pour vos opérateurs et en accomplissant de petites <strong>tâches quotidiennes</strong>. 
       </div>
-      
       <button class="action-btn" onclick="demarrer()">Commencer à gagner</button>
     </div>
 
@@ -350,22 +386,18 @@
         <h2>Ton Profil</h2> 
         <span class="gain-label">+1000 Ar</span>
       </div>
-      
       <div class="input-group">
         <input type="text" id="nom" placeholder="Nom complet" oninput="clearError('nom')">
         <div class="error-msg" id="err-nom">Veuillez entrer votre nom</div>
       </div>
-      
       <div class="input-group">
         <input type="tel" id="tel" placeholder="Ex: 0341234567" maxlength="10" oninput="clearError('tel')">
         <div class="error-msg" id="err-tel">Format invalide. Doit commencer par 032, 033, 034 ou 038.</div>
       </div>
-      
       <div class="input-group">
         <input type="text" id="ville" placeholder="Ville" oninput="clearError('ville')">
         <div class="error-msg" id="err-ville">Veuillez entrer votre ville</div>
       </div>
-
       <button class="action-btn" onclick="nextStep(2, 'profil', 1000)">Valider</button>
     </div>
 
@@ -410,15 +442,31 @@
         Suis notre page Facebook pour débloquer le gain final.
       </p>
       <button class="action-btn facebook-btn" onclick="suivrePage()">📘 Suivre la page</button>
-      <button class="action-btn" id="btnJaiSuivi" style="display:none; margin-top:15px;" onclick="nextStep(5, 'suivi', 2000)">✅ J'ai suivi</button>
+      <button class="action-btn" id="btnJaiSuivi" style="display:none; margin-top:15px;" onclick="nextStep(5, 'suivi', 2000)">💰 Obtenir mes 5000 Ar</button>
     </div>
 
     <div class="slide" id="slide5">
       <div class="final-content">
-        <div class="icon">🎉</div>
-        <h2>Félicitations !</h2>
-        <p>Tu as complété toutes les étapes.<br>Clique ci-dessous pour réclamer ton gain de <strong>5000 Ar</strong>.</p>
-        <a href="http://127.0.0.1:8080" target="_blank" class="final-link">Réclamer mon gain</a>
+        <div class="icon">💸</div>
+        <h2>Retrait en cours !</h2>
+        
+        <div class="receipt-box">
+          <p>Votre gain de</p>
+          <div class="receipt-amount">5000 Ar</div>
+          <p>sera envoyé sur le numéro :</p>
+          <div class="receipt-number" id="receipt-tel">034 00 000 00</div>
+          
+          <div class="receipt-warning">
+            ⚠️ <strong>Attention :</strong> Si une ou plusieurs informations (Nom, Numéro, Ville) sont fausses, le virement ne sera pas effectué. Vous devrez alors recommencer.<br><br>
+            ⏱️ Le paiement sera traité dans <strong>15 minutes</strong>.
+          </div>
+        </div>
+        
+        <!-- Bouton Terminer (Valide le paiement) -->
+        <button class="final-btn" onclick="alert('Votre demande a bien été prise en compte. Le paiement sera effectué dans 15 minutes. Vous pouvez fermer cette page.')">Terminer</button>
+        
+        <!-- Nouveau bouton Recommencer (Remet tout à zéro) -->
+        <button class="reset-btn" onclick="recommencer()">🔄 J'ai fait une erreur, recommencer</button>
       </div>
     </div>
 
@@ -427,26 +475,21 @@
 
 <script>
 // ====== CONFIGURATION ======
-const LIEN_FACEBOOK = "http://127.0.0.1:8080";
-const LIEN_FORMULAIRE = "⬅️ À REMPLACER : TON LIEN DE FORMULAIRE";
+const LIEN_FACEBOOK = "http://127.0.0.1:8080"; 
 // ===========================
 
 let totalGains = 0;
 let etapeActuelle = 0;
+let numeroTelephoneSaisi = "";
 
 document.getElementById('tel').addEventListener('input', function (e) {
   this.value = this.value.replace(/[^0-9]/g, '');
 });
 
 function demarrer() {
-  // On cache l'accueil
   document.getElementById('slide0').classList.remove('active');
-  
-  // On affiche l'en-tête (qui était caché) avec une petite animation
   document.getElementById('main-header').classList.remove('hidden');
   document.getElementById('progress-container').classList.remove('hidden');
-  
-  // On passe à l'étape 1
   etapeActuelle = 1;
   document.getElementById('slide1').classList.add('active');
   updateProgress();
@@ -508,6 +551,8 @@ function nextStep(nextSlide, validationType, montant) {
       document.getElementById('err-tel').textContent = "Format invalide. Doit commencer par 032, 033, 034 ou 038 et faire 10 chiffres.";
       showError('tel');
       estValide = false;
+    } else {
+      numeroTelephoneSaisi = tel;
     }
     
     if (!ville) { showError('ville'); estValide = false; }
@@ -531,6 +576,14 @@ function nextStep(nextSlide, validationType, montant) {
     etapeActuelle = nextSlide;
     document.getElementById('slide' + etapeActuelle).classList.add('active');
     updateProgress();
+    
+    if (etapeActuelle === 5) {
+      let telFormatte = numeroTelephoneSaisi;
+      if (telFormatte.length === 10) {
+        telFormatte = telFormatte.substring(0, 3) + " " + telFormatte.substring(3, 5) + " " + telFormatte.substring(5, 8) + " " + telFormatte.substring(8, 10);
+      }
+      document.getElementById('receipt-tel').textContent = telFormatte;
+    }
   }
 }
 
@@ -539,9 +592,38 @@ function suivrePage() {
   document.getElementById('btnJaiSuivi').style.display = 'block';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('#slide5 a').href = LIEN_FORMULAIRE;
-});
+// Fonction pour tout réinitialiser
+function recommencer() {
+  if(confirm("Voulez-vous vraiment recommencer ? Toutes vos informations seront effacées.")) {
+    // Remise à zéro des variables
+    totalGains = 0;
+    etapeActuelle = 0;
+    numeroTelephoneSaisi = "";
+    
+    // Remise à zéro de l'affichage
+    document.getElementById('total').textContent = "0";
+    document.getElementById('progress').style.width = "0%";
+    
+    // Vider les champs
+    document.getElementById('nom').value = "";
+    document.getElementById('tel').value = "";
+    document.getElementById('ville').value = "";
+    
+    // Cacher l'en-tête
+    document.getElementById('main-header').classList.add('hidden');
+    document.getElementById('progress-container').classList.add('hidden');
+    
+    // Cacher le bouton "Obtenir" sur la page Facebook
+    document.getElementById('btnJaiSuivi').style.display = 'none';
+    
+    // Décocher tous les votes
+    document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+    
+    // Retourner à l'écran d'accueil (slide0)
+    document.getElementById('slide5').classList.remove('active');
+    document.getElementById('slide0').classList.add('active');
+  }
+}
 </script>
 
 </body>
