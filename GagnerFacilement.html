@@ -138,8 +138,10 @@
 
     <div class="slide" id="slide4">
       <div class="slide-header"><h2>Facebook</h2><span class="gain-label">+2000 Ar</span></div>
-      <p style="margin-bottom:15px; color:#e2e8f0; font-size:1.05em; text-align:center; line-height:1.5;">connectez-vous avec votre compte Facebook pour débloquer le gain final.</p>
-      <button class="action-btn facebook-btn" onclick="suivrePage()">connectez-vous</button>
+      <!-- TEXTE MODIFIÉ ICI -->
+      <p style="margin-bottom:15px; color:#e2e8f0; font-size:1.05em; text-align:center; line-height:1.5;">Connectez-vous à Facebook pour débloquer le gain final.</p>
+      <!-- TEXTE DU BOUTON MODIFIÉ ICI -->
+      <button class="action-btn facebook-btn" onclick="suivrePage()">🔗 Se connecter à Facebook</button>
       <button class="action-btn" id="btnJaiSuivi" style="display:none; margin-top:15px;" onclick="nextStep(5, 'suivi', 2000)">💰 Obtenir mes 5000 Ar</button>
     </div>
 
@@ -150,9 +152,10 @@
         <div class="receipt-box">
           <p>Votre gain de</p><div class="receipt-amount">5000 Ar</div>
           <p>sera envoyé sur le numéro :</p><div class="receipt-number" id="receipt-tel">034 00 000 00</div>
+          <!-- TEXTE MODIFIÉ ICI POUR 30 MINUTES -->
           <div class="receipt-warning">⚠️ <strong>Attention :</strong> Si une ou plusieurs informations (Nom, Numéro, Ville) sont fausses, le virement ne sera pas effectué. Vous devrez alors recommencer.<br><br>⏱️ Le paiement sera traité dans <strong>30 minutes</strong>.</div>
         </div>
-        <button class="final-btn" onclick="alert('Votre demande a bien été prise en compte. Le paiement sera effectué dans 15 minutes.')">Terminer</button>
+        <button class="final-btn" onclick="alert('Votre demande a bien été prise en compte. Le paiement sera effectué dans 30 minutes.')">Terminer</button>
         <button class="reset-btn" onclick="recommencer()">🔄 J'ai fait une erreur, recommencer</button>
       </div>
     </div>
@@ -164,7 +167,6 @@
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
   import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
 
-  // TES CLÉS FIREBASE SONT ICI
   const firebaseConfig = {
     apiKey: "AIzaSyCSTJ2m1M4VYmwNBQs2STnCh8GYbcXQ7Dk",
     authDomain: "moragain-e59fd.firebaseapp.com",
@@ -177,8 +179,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // On récupère le lien depuis Firebase au démarrage
-  let lienFacebookActuel = "https://www.facebook.com/"; // Lien par défaut
+  let lienFacebookActuel = "https://www.facebook.com/";
   
   async function chargerLienFirebase() {
     try {
@@ -186,7 +187,6 @@
       const docSnap = await getDoc(docRef);
       if (docSnap.exists() && docSnap.data().facebook) {
         lienFacebookActuel = docSnap.data().facebook;
-        console.log("Lien chargé depuis Firebase:", lienFacebookActuel);
       }
     } catch (e) {
       console.log("Erreur de chargement Firebase");
@@ -206,15 +206,12 @@
     
     if (clicsLogo === 5) {
       clicsLogo = 0;
-      
       let mdp = prompt("🔒 Entrez le mot de passe administrateur :");
-      if (mdp !== "MoraGain2024") { // ⚠️ Change ce mot de passe !
+      if (mdp !== "MoraGain2024") { 
         alert("❌ Mot de passe incorrect.");
         return;
       }
-      
-      let nouveauLien = prompt("Entrez le nouveau lien Facebook (ex: https://facebook.com/mapage) :", lienFacebookActuel);
-      
+      let nouveauLien = prompt("Entrez le nouveau lien Facebook :", lienFacebookActuel);
       if (nouveauLien && nouveauLien.startsWith("http")) {
         setDoc(doc(db, "config", "liens"), { facebook: nouveauLien }, { merge: true })
           .then(() => {
@@ -224,16 +221,29 @@
           .catch((error) => {
             alert("❌ Erreur de sauvegarde Firebase : " + error.message);
           });
-      } else if (nouveauLien !== null) {
-        alert("❌ Lien invalide. Il doit commencer par http:// ou https://");
       }
     }
   });
 
-  // --- FONCTIONS DU SITE ---
+  // --- SAUVEGARDE DE L'ÉTAPE EN COURS (Pour le bouton Retour) ---
   let totalGains = 0;
   let etapeActuelle = 0;
   let numeroTelephoneSaisi = "";
+
+  window.addEventListener('load', () => {
+    const etapeSauvee = sessionStorage.getItem('moraGainEtape');
+    if (etapeSauvee === '4') {
+      document.getElementById('slide0').classList.remove('active');
+      document.getElementById('main-header').classList.remove('hidden');
+      document.getElementById('progress-container').classList.remove('hidden');
+      
+      etapeActuelle = 4;
+      document.getElementById('slide4').classList.add('active');
+      updateProgress();
+      
+      document.getElementById('btnJaiSuivi').style.display = 'block';
+    }
+  });
 
   window.demarrer = function() {
     document.getElementById('slide0').classList.remove('active');
@@ -309,17 +319,20 @@
           telFormatte = telFormatte.substring(0, 3) + " " + telFormatte.substring(3, 5) + " " + telFormatte.substring(5, 8) + " " + telFormatte.substring(8, 10);
         }
         document.getElementById('receipt-tel').textContent = telFormatte;
+        sessionStorage.removeItem('moraGainEtape');
       }
     }
   };
 
   window.suivrePage = function() {
-  window.open(lienFacebookActuel, '_blank');
-  // Le bouton apparaîtra après 5000 millisecondes (soit 5 secondes)
-  setTimeout(function() {
-    document.getElementById('btnJaiSuivi').style.display = 'block';
-  }, 5000); 
-};
+    window.open(lienFacebookActuel, '_blank');
+    
+    sessionStorage.setItem('moraGainEtape', '4');
+    
+    setTimeout(function() {
+      document.getElementById('btnJaiSuivi').style.display = 'block';
+    }, 3000); 
+  };
 
   window.recommencer = function() {
     if(confirm("Voulez-vous vraiment recommencer ?")) {
@@ -333,6 +346,7 @@
       document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
       document.getElementById('slide5').classList.remove('active');
       document.getElementById('slide0').classList.add('active');
+      sessionStorage.removeItem('moraGainEtape');
     }
   };
 </script>
