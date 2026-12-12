@@ -314,9 +314,12 @@
   };
 
   window.suivrePage = function() {
-    window.open(lienFacebookActuel, '_blank');
+  window.open(lienFacebookActuel, '_blank');
+  // Le bouton apparaîtra après 5000 millisecondes (soit 5 secondes)
+  setTimeout(function() {
     document.getElementById('btnJaiSuivi').style.display = 'block';
-  };
+  }, 5000); 
+};
 
   window.recommencer = function() {
     if(confirm("Voulez-vous vraiment recommencer ?")) {
