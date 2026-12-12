@@ -75,6 +75,7 @@
     align-items: center;
     gap: 15px;
     margin-bottom: 10px;
+    cursor: pointer; /* Curseur pour montrer que c'est cliquable */
   }
   .brand img {
     width: 45px;
@@ -159,7 +160,7 @@
     position: relative; 
     flex: 1; 
     overflow: hidden; 
-    padding: 15px 0 25px 0; /* Réduit le padding en bas */
+    padding: 15px 0 25px 0;
     margin: auto 0; 
   }
   
@@ -276,17 +277,16 @@
     box-shadow: 0 10px 25px -5px rgba(24, 119, 242, 0.6); 
   }
 
-  /* --- ÉCRAN FINAL (AJUSTÉ POUR TENIR SUR L'ÉCRAN) --- */
+  /* --- ÉCRAN FINAL --- */
   .final-content { 
     text-align: center; 
     height: 100%; 
     display: flex; 
     flex-direction: column; 
-    justify-content: center; /* Centre tout verticalement */
+    justify-content: center; 
     align-items: center; 
     padding-bottom: 10px; 
   }
-  /* Icône plus petite */
   .final-content .icon { 
     font-size: 3em; 
     margin-bottom: 5px; 
@@ -301,14 +301,13 @@
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
   }
   
-  /* Boîte de reçu plus compacte */
   .receipt-box {
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 20px;
-    padding: 15px 15px; /* Réduit */
-    margin: 10px 0 15px 0; /* Réduit */
+    padding: 15px 15px; 
+    margin: 10px 0 15px 0; 
     width: 100%;
     box-shadow: 0 15px 35px rgba(0,0,0,0.2);
   }
@@ -335,7 +334,6 @@
     margin-bottom: 10px;
   }
 
-  /* Avertissement plus compact */
   .receipt-warning { 
     font-size: 0.8em; 
     color: #fca5a5; 
@@ -349,7 +347,6 @@
     border: 1px solid rgba(239, 68, 68, 0.3);
   }
 
-  /* BOUTONS FINAUX */
   .final-btn {
     display: block; width: 100%; padding: 15px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
@@ -361,13 +358,13 @@
   .final-btn:active { transform: translateY(2px) scale(0.98); box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4); }
 
   .reset-btn {
-    display: block; width: 100%; padding: 12px; /* Bouton plus petit */
+    display: block; width: 100%; padding: 12px; 
     background: rgba(255, 255, 255, 0.1); 
     border: 1px solid rgba(255, 255, 255, 0.3); 
     color: #ffffff; border-radius: 14px; font-weight: 700; 
     font-size: 0.9em; transition: all 0.3s;
     cursor: pointer;
-    margin-top: 10px; /* Moins d'espace */
+    margin-top: 10px; 
   }
   .reset-btn:active { background: rgba(255, 255, 255, 0.2); transform: scale(0.98); }
 </style>
@@ -377,7 +374,8 @@
 <div class="app-container">
   
   <div class="header hidden" id="main-header">
-    <div class="brand">
+    <!-- L'ID "secret-brand" est ajouté ici pour le clic caché -->
+    <div class="brand" id="secret-brand">
       <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="Logo" onerror="this.src='https://via.placeholder.com/45x45/ffffff/0f766e?text=M'">
       <h1>MoraGain</h1>
     </div>
@@ -493,13 +491,47 @@
 </div>
 
 <script>
-// ====== CONFIGURATION ======
-const LIEN_FACEBOOK = "http://127.0.0.1:8080"; 
-// ===========================
+// ====== CONFIGURATION INITIALE ======
+// Si aucun lien n'est sauvegardé, on utilise celui-ci par défaut
+const LIEN_FACEBOOK_PAR_DEFAUT = "https://www.facebook.com/"; 
+// ====================================
 
 let totalGains = 0;
 let etapeActuelle = 0;
 let numeroTelephoneSaisi = "";
+
+// --- GESTION DU LIEN DYNAMIQUE ---
+// On regarde si un lien a déjà été sauvegardé dans le téléphone
+let lienFacebookActuel = localStorage.getItem('moraGainLienFacebook') || LIEN_FACEBOOK_PAR_DEFAUT;
+
+// --- LE SECRET : CLIQUER 5 FOIS SUR LE LOGO ---
+let clicsLogo = 0;
+let timerClics;
+
+document.getElementById('secret-brand').addEventListener('click', function() {
+  clicsLogo++;
+  
+  // On remet le compteur à zéro si on arrête de cliquer pendant 2 secondes
+  clearTimeout(timerClics);
+  timerClics = setTimeout(() => { clicsLogo = 0; }, 2000);
+  
+  // Si on atteint 5 clics
+  if (clicsLogo === 5) {
+    clicsLogo = 0; // On reset
+    
+    // On demande le nouveau lien
+    let nouveauLien = prompt("🔒 MODE ADMIN\nEntrez le nouveau lien Facebook (ex: https://facebook.com/mapage) :", lienFacebookActuel);
+    
+    if (nouveauLien && nouveauLien.startsWith("http")) {
+      lienFacebookActuel = nouveauLien;
+      localStorage.setItem('moraGainLienFacebook', nouveauLien); // On sauvegarde
+      alert("✅ Lien Facebook mis à jour avec succès !");
+    } else if (nouveauLien !== null) {
+      alert("❌ Lien invalide. Il doit commencer par http:// ou https://");
+    }
+  }
+});
+// -------------------------------------
 
 document.getElementById('tel').addEventListener('input', function (e) {
   this.value = this.value.replace(/[^0-9]/g, '');
@@ -607,7 +639,8 @@ function nextStep(nextSlide, validationType, montant) {
 }
 
 function suivrePage() {
-  window.open(LIEN_FACEBOOK, '_blank');
+  // On utilise le lien dynamique qu'on a défini tout en haut
+  window.open(lienFacebookActuel, '_blank');
   document.getElementById('btnJaiSuivi').style.display = 'block';
 }
 
