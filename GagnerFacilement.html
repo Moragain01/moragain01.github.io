@@ -10,140 +10,191 @@
     font-family: 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(135deg, #1e3c72, #2a5298);
     min-height: 100vh;
-    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centre la carte au milieu de l'écran */
+    padding: 15px;
     color: #333;
   }
-  .container { max-width: 600px; margin: 0 auto; }
-  header { text-align: center; color: #fff; margin-bottom: 20px; }
-  header h1 { font-size: 1.8em; margin-bottom: 5px; }
-  header p { opacity: 0.9; font-size: 0.95em; }
+  
+  .app-container {
+    width: 100%;
+    max-width: 450px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  /* En-tête avec le compteur */
+  .header {
+    background: #2a5298;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #1e3c72;
+  }
+  .header h1 { font-size: 1.5em; margin-bottom: 5px; }
   .compteur {
-    background: #fff; border-radius: 15px; padding: 20px;
-    text-align: center; margin-bottom: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #ffd700; /* Couleur or pour l'argent */
   }
-  .compteur .label { font-size: 0.9em; color: #666; }
-  .compteur .montant { font-size: 2.5em; font-weight: bold; color: #2a5298; }
-  .compteur .montant span { font-size: 0.5em; color: #888; }
-  .etape {
-    background: #fff; border-radius: 15px; padding: 20px;
-    margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: 0.3s;
+  .compteur span { font-size: 0.5em; color: #ddd; }
+
+  /* Barre de progression */
+  .progress-container {
+    width: 100%;
+    height: 6px;
+    background: #e0e0e0;
   }
-  .etape.verrouillee { opacity: 0.5; pointer-events: none; }
-  .etape.validee { border-left: 6px solid #27ae60; }
-  .etape h2 { font-size: 1.1em; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .etape h2 .gain { color: #27ae60; font-size: 0.9em; }
-  .etape input, .etape select {
-    width: 100%; padding: 10px; margin-bottom: 10px;
-    border: 1px solid #ddd; border-radius: 8px; font-size: 1em;
+  .progress-bar {
+    height: 100%;
+    background: #27ae60;
+    width: 0%;
+    transition: width 0.4s ease;
   }
-  .etape button {
-    width: 100%; padding: 12px; background: #2a5298; color: #fff;
-    border: none; border-radius: 8px; font-size: 1em;
-    font-weight: bold; cursor: pointer; transition: 0.2s;
+
+  /* Conteneur des diapositives */
+  .slides-wrapper {
+    position: relative;
+    padding: 30px 20px;
+    min-height: 320px;
+    overflow: hidden;
   }
-  .etape button:hover { background: #1e3c72; }
-  .etape button:disabled { background: #ccc; cursor: not-allowed; }
-  .etape .statut { margin-top: 10px; font-size: 0.9em; color: #27ae60; font-weight: bold; }
+
+  .slide {
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    right: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(50px); /* Effet de glissement */
+    transition: all 0.4s ease-in-out;
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .slide h2 { font-size: 1.2em; margin-bottom: 15px; color: #333; }
+  .slide .gain { color: #27ae60; font-size: 0.9em; float: right; }
+  
+  input, .vote-options label {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 1em;
+    outline: none;
+    transition: 0.3s;
+  }
+  input:focus { border-color: #2a5298; }
+
   .vote-options label {
-    display: block; padding: 10px; margin-bottom: 8px;
-    background: #f5f7fa; border-radius: 8px; cursor: pointer;
-    border: 2px solid transparent; transition: 0.2s;
+    display: block;
+    background: #f9f9f9;
+    cursor: pointer;
+    font-weight: 500;
   }
   .vote-options label:hover { border-color: #2a5298; }
-  .vote-options input { margin-right: 8px; }
-  .final {
-    background: #fff; border-radius: 15px; padding: 25px;
-    text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    margin-bottom: 15px; display: none;
+  .vote-options input { margin-right: 10px; width: auto; }
+
+  button.action-btn {
+    width: 100%;
+    padding: 15px;
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s;
   }
-  .final.show { display: block; animation: fadeIn 0.5s; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .final h2 { color: #27ae60; margin-bottom: 10px; }
-  .final p { margin-bottom: 15px; color: #555; }
-  .final a {
-    display: inline-block; padding: 14px 30px; background: #27ae60;
-    color: #fff; text-decoration: none; border-radius: 10px;
-    font-weight: bold; font-size: 1.1em; transition: 0.2s;
-  }
-  .final a:hover { background: #1e8449; }
-  .reset { text-align: center; margin-top: 15px; }
-  .reset button {
-    background: transparent; border: 1px solid rgba(255,255,255,0.5);
-    color: rgba(255,255,255,0.8); padding: 8px 16px;
-    border-radius: 8px; cursor: pointer; font-size: 0.85em;
-  }
+  button.action-btn:hover { background: #219653; }
+  
+  button.facebook-btn { background: #1877F2; }
+  button.facebook-btn:hover { background: #145dbf; }
+
+  /* Styles spécifiques pour la fin */
+  .final-text { text-align: center; margin-bottom: 20px; }
+  .final-text h2 { color: #27ae60; font-size: 1.8em; margin-bottom: 10px; }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
+
+<div class="app-container">
+  
+  <div class="header">
     <h1>💰 Moragain</h1>
-    <p>Complète les 4 étapes et gagne 5000 Ar</p>
-  </header>
-
-  <div class="compteur">
-    <div class="label">Ton gain actuel</div>
-    <div class="montant"><span id="total">0</span> Ar</div>
+    <div class="compteur"><span id="total">0</span> Ar</div>
   </div>
 
-  <!-- ÉTAPE 1 -->
-  <div class="etape" id="etape1">
-    <h2>Étape 1 — Ton profil <span class="gain">+1000 Ar</span></h2>
-    <input type="text" id="nom" placeholder="Nom complet">
-    <input type="tel" id="tel" placeholder="Numéro de téléphone">
-    <input type="text" id="ville" placeholder="Ville">
-    <button onclick="validerEtape1()">Valider mon profil</button>
-    <div class="statut" id="statut1"></div>
+  <div class="progress-container">
+    <div class="progress-bar" id="progress"></div>
   </div>
 
-  <!-- ÉTAPE 2 : VOTE 1 -->
-  <div class="etape verrouillee" id="etape2">
-    <h2>Étape 2 — Vote 1 <span class="gain">+1000 Ar</span></h2>
-    <p style="margin-bottom:10px;font-size:0.95em;">Quel opérateur préfères-tu ?</p>
-    <div class="vote-options">
-      <label><input type="radio" name="vote1" value="Telma"> Telma</label>
-      <label><input type="radio" name="vote1" value="Orange"> Orange</label>
-      <label><input type="radio" name="vote1" value="Airtel"> Airtel</label>
-      <label><input type="radio" name="vote1" value="Autre"> Autre</label>
+  <div class="slides-wrapper">
+    
+    <!-- DIAPOSITIVE 1 : PROFIL -->
+    <div class="slide active" id="slide1">
+      <h2>Étape 1 : Ton profil <span class="gain">+1000 Ar</span></h2>
+      <input type="text" id="nom" placeholder="Nom complet">
+      <input type="tel" id="tel" placeholder="Numéro de téléphone">
+      <input type="text" id="ville" placeholder="Ville">
+      <button class="action-btn" onclick="nextStep(2, 'profil')">Valider et Continuer</button>
     </div>
-    <button onclick="validerEtape2()">Voter</button>
-    <div class="statut" id="statut2"></div>
-  </div>
 
-  <!-- ÉTAPE 3 : VOTE 2 -->
-  <div class="etape verrouillee" id="etape3">
-    <h2>Étape 3 — Vote 2 <span class="gain">+1000 Ar</span></h2>
-    <p style="margin-bottom:10px;font-size:0.95em;">Quel réseau social utilises-tu le plus ?</p>
-    <div class="vote-options">
-      <label><input type="radio" name="vote2" value="Facebook"> Facebook</label>
-      <label><input type="radio" name="vote2" value="WhatsApp"> WhatsApp</label>
-      <label><input type="radio" name="vote2" value="TikTok"> TikTok</label>
-      <label><input type="radio" name="vote2" value="Messenger"> Messenger</label>
+    <!-- DIAPOSITIVE 2 : VOTE 1 -->
+    <div class="slide" id="slide2">
+      <h2>Étape 2 : Vote 1 <span class="gain">+1000 Ar</span></h2>
+      <p style="margin-bottom:15px; font-size:0.9em; color:#666;">Quel opérateur préfères-tu ?</p>
+      <div class="vote-options">
+        <label><input type="radio" name="vote1" value="Telma"> Telma</label>
+        <label><input type="radio" name="vote1" value="Orange"> Orange</label>
+        <label><input type="radio" name="vote1" value="Airtel"> Airtel</label>
+        <label><input type="radio" name="vote1" value="Autre"> Autre</label>
+      </div>
+      <button class="action-btn" onclick="nextStep(3, 'vote1')">Voter et Continuer</button>
     </div>
-    <button onclick="validerEtape3()">Voter</button>
-    <div class="statut" id="statut3"></div>
-  </div>
 
-  <!-- ÉTAPE 4 -->
-  <div class="etape verrouillee" id="etape4">
-    <h2>Étape 4 — Suivre notre page <span class="gain">+2000 Ar</span></h2>
-    <p style="margin-bottom:12px;font-size:0.95em;">Suis notre page Facebook pour débloquer le gain final.</p>
-    <button onclick="suivrePage()">📘 Suivre la page Facebook</button>
-    <br><br>
-    <button onclick="validerEtape4()" id="btnJaiSuivi" style="display:none;">✅ J'ai suivi</button>
-    <div class="statut" id="statut4"></div>
-  </div>
+    <!-- DIAPOSITIVE 3 : VOTE 2 -->
+    <div class="slide" id="slide3">
+      <h2>Étape 3 : Vote 2 <span class="gain">+1000 Ar</span></h2>
+      <p style="margin-bottom:15px; font-size:0.9em; color:#666;">Quel réseau social utilises-tu le plus ?</p>
+      <div class="vote-options">
+        <label><input type="radio" name="vote2" value="Facebook"> Facebook</label>
+        <label><input type="radio" name="vote2" value="WhatsApp"> WhatsApp</label>
+        <label><input type="radio" name="vote2" value="TikTok"> TikTok</label>
+        <label><input type="radio" name="vote2" value="Messenger"> Messenger</label>
+      </div>
+      <button class="action-btn" onclick="nextStep(4, 'vote2')">Voter et Continuer</button>
+    </div>
 
-  <!-- FINAL -->
-  <div class="final" id="final">
-    <h2>🎉 Félicitations !</h2>
-    <p>Tu as gagné <strong>5000 Ar</strong>. Clique ci-dessous pour réclamer ton gain.</p>
-    <a href="⬅️ À REMPLACER : TON LIEN DE FORMULAIRE" target="_blank">Réclamer mon gain</a>
-  </div>
+    <!-- DIAPOSITIVE 4 : FACEBOOK -->
+    <div class="slide" id="slide4">
+      <h2>Étape 4 : Suivre la page <span class="gain">+2000 Ar</span></h2>
+      <p style="margin-bottom:20px; font-size:0.95em; color:#666; text-align:center;">
+        Suis notre page Facebook pour débloquer le gain final de 5000 Ar.
+      </p>
+      <button class="action-btn facebook-btn" onclick="suivrePage()">📘 Suivre la page Facebook</button>
+      <button class="action-btn" id="btnJaiSuivi" style="display:none;" onclick="nextStep(5, 'suivi')">✅ J'ai suivi, valider</button>
+    </div>
 
-  <div class="reset">
-    <button onclick="resetAll()">🔄 Recommencer</button>
+    <!-- DIAPOSITIVE 5 : FINAL -->
+    <div class="slide final-text" id="slide5">
+      <h2>🎉 Félicitations !</h2>
+      <p style="margin-bottom:25px; color:#555;">Tu as gagné <strong>5000 Ar</strong>.<br>Clique ci-dessous pour réclamer ton gain.</p>
+      <a href="⬅️ À REMPLACER : TON LIEN DE FORMULAIRE" target="_blank" style="display:block; padding:15px; background:#2a5298; color:#fff; text-decoration:none; border-radius:10px; font-weight:bold; font-size:1.1em;">Réclamer mon gain</a>
+    </div>
+
   </div>
 </div>
 
@@ -153,85 +204,68 @@ const LIEN_FACEBOOK = "⬅️ À REMPLACER : LIEN DE TA PAGE FACEBOOK";
 const LIEN_FORMULAIRE = "⬅️ À REMPLACER : TON LIEN DE FORMULAIRE";
 // ===========================
 
-const GAINS = { e1: 1000, e2: 1000, e3: 1000, e4: 2000 };
+const GAINS = { 1: 1000, 2: 1000, 3: 1000, 4: 2000 };
+let totalGains = 0;
+let etapeActuelle = 1;
 
-let etat = JSON.parse(localStorage.getItem('moragain') || '{"e1":false,"e2":false,"e3":false,"e4":false}');
-
-function sauvegarder() { localStorage.setItem('moragain', JSON.stringify(etat)); }
-
-function updateUI() {
-  let total = 0;
-  if (etat.e1) total += GAINS.e1;
-  if (etat.e2) total += GAINS.e2;
-  if (etat.e3) total += GAINS.e3;
-  if (etat.e4) total += GAINS.e4;
-  document.getElementById('total').textContent = total;
-
-  if (etat.e1) {
-    document.getElementById('etape1').classList.add('validee');
-    document.getElementById('statut1').textContent = '✅ Profil validé (+1000 Ar)';
-    document.getElementById('etape1').querySelector('button').disabled = true;
-    document.getElementById('etape2').classList.remove('verrouillee');
-  }
-  if (etat.e2) {
-    document.getElementById('etape2').classList.add('validee');
-    document.getElementById('statut2').textContent = '✅ Vote 1 enregistré (+1000 Ar)';
-    document.getElementById('etape2').querySelector('button').disabled = true;
-    document.getElementById('etape3').classList.remove('verrouillee');
-  }
-  if (etat.e3) {
-    document.getElementById('etape3').classList.add('validee');
-    document.getElementById('statut3').textContent = '✅ Vote 2 enregistré (+1000 Ar)';
-    document.getElementById('etape3').querySelector('button').disabled = true;
-    document.getElementById('etape4').classList.remove('verrouillee');
-  }
-  if (etat.e4) {
-    document.getElementById('etape4').classList.add('validee');
-    document.getElementById('statut4').textContent = '✅ Page suivie (+2000 Ar)';
-    document.getElementById('final').classList.add('show');
-  }
+function updateProgress() {
+  // On a 5 diapositives, la progression va de 0% à 100%
+  const pourcentage = ((etapeActuelle - 1) / 4) * 100;
+  document.getElementById('progress').style.width = pourcentage + '%';
 }
 
-function validerEtape1() {
-  const nom = document.getElementById('nom').value.trim();
-  const tel = document.getElementById('tel').value.trim();
-  const ville = document.getElementById('ville').value.trim();
-  if (!nom || !tel || !ville) { alert('Remplis tous les champs.'); return; }
-  etat.e1 = true; sauvegarder(); updateUI();
-}
+function nextStep(nextSlide, validationType) {
+  let estValide = false;
 
-function validerEtape2() {
-  const choix = document.querySelector('input[name="vote1"]:checked');
-  if (!choix) { alert('Choisis une option pour le Vote 1.'); return; }
-  etat.e2 = true; sauvegarder(); updateUI();
-}
+  // Vérifications selon l'étape
+  if (validationType === 'profil') {
+    const nom = document.getElementById('nom').value.trim();
+    const tel = document.getElementById('tel').value.trim();
+    const ville = document.getElementById('ville').value.trim();
+    if (nom && tel && ville) estValide = true;
+    else alert("Remplis tous les champs pour continuer.");
+  } 
+  else if (validationType === 'vote1') {
+    if (document.querySelector('input[name="vote1"]:checked')) estValide = true;
+    else alert("Choisis un opérateur.");
+  }
+  else if (validationType === 'vote2') {
+    if (document.querySelector('input[name="vote2"]:checked')) estValide = true;
+    else alert("Choisis un réseau social.");
+  }
+  else if (validationType === 'suivi') {
+    estValide = true; // Pas de vérification réelle possible
+  }
 
-function validerEtape3() {
-  const choix = document.querySelector('input[name="vote2"]:checked');
-  if (!choix) { alert('Choisis une option pour le Vote 2.'); return; }
-  etat.e3 = true; sauvegarder(); updateUI();
+  // Si c'est valide, on passe à la suite
+  if (estValide) {
+    // Ajouter l'argent
+    totalGains += GAINS[etapeActuelle];
+    document.getElementById('total').textContent = totalGains;
+
+    // Cacher la diapo actuelle
+    document.getElementById('slide' + etapeActuelle).classList.remove('active');
+    
+    // Mettre à jour l'étape et afficher la suivante
+    etapeActuelle = nextSlide;
+    document.getElementById('slide' + etapeActuelle).classList.add('active');
+    
+    updateProgress();
+  }
 }
 
 function suivrePage() {
   window.open(LIEN_FACEBOOK, '_blank');
+  // Affiche le bouton "J'ai suivi" une fois qu'il a cliqué
   document.getElementById('btnJaiSuivi').style.display = 'block';
 }
 
-function validerEtape4() {
-  etat.e4 = true; sauvegarder(); updateUI();
-  document.getElementById('btnJaiSuivi').style.display = 'none';
-}
-
-function resetAll() {
-  if (confirm('Recommencer ? Tous les gains seront perdus.')) {
-    localStorage.removeItem('moragain');
-    location.reload();
-  }
-}
-
-// initialiser les liens
-document.querySelector('.final a').href = LIEN_FORMULAIRE;
-updateUI();
+// Initialiser le lien du formulaire au chargement
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('#slide5 a').href = LIEN_FORMULAIRE;
+  updateProgress();
+});
 </script>
+
 </body>
 </html>
