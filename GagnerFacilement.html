@@ -54,7 +54,7 @@
   /* --- EN-TÊTE --- */
   .header {
     background: rgba(0, 0, 0, 0.2);
-    padding: 25px 20px 20px 20px;
+    padding: 20px 20px 15px 20px;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
     position: relative;
@@ -74,12 +74,12 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
   }
   .brand img {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     background: #fff;
     padding: 2px;
@@ -87,7 +87,7 @@
   }
   .brand h1 { 
     color: #ffffff; 
-    font-size: 1.7em; 
+    font-size: 1.6em; 
     font-weight: 900;
     letter-spacing: 0.5px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
@@ -99,16 +99,16 @@
     align-items: center;
     position: relative;
     background: rgba(255, 255, 255, 0.1);
-    padding: 12px 30px;
+    padding: 10px 30px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     width: 100%;
-    max-width: 260px;
+    max-width: 240px;
     box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
   }
 
   .compteur {
-    font-size: 2.8em;
+    font-size: 2.5em;
     font-weight: 900;
     color: #ffffff;
     text-shadow: 0 2px 5px rgba(0,0,0,0.3);
@@ -159,13 +159,13 @@
     position: relative; 
     flex: 1; 
     overflow: hidden; 
-    padding: 20px 0 40px 0; 
+    padding: 15px 0 25px 0; /* Réduit le padding en bas */
     margin: auto 0; 
   }
   
   .slide {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    padding: 10px 20px 20px 20px;
+    padding: 10px 20px 10px 20px;
     opacity: 0; visibility: hidden;
     transform: translateX(40px); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     display: flex; flex-direction: column;
@@ -199,8 +199,8 @@
   .welcome-text strong { color: var(--gold-light); }
 
   /* --- TITRES DES ETAPES --- */
-  .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 5px; }
-  .slide-header h2 { font-size: 1.5em; color: #ffffff; font-weight: 800; text-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+  .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; margin-top: 5px; }
+  .slide-header h2 { font-size: 1.4em; color: #ffffff; font-weight: 800; text-shadow: 0 2px 5px rgba(0,0,0,0.2);}
   .gain-label { 
     color: #000; font-size: 0.9em; font-weight: 800;
     background: var(--gold); 
@@ -208,9 +208,9 @@
   }
   
   /* --- CHAMPS --- */
-  .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+  .input-group { margin-bottom: 12px; display: flex; flex-direction: column; }
   input[type="text"], input[type="tel"] {
-    width: 100%; padding: 16px; 
+    width: 100%; padding: 15px; 
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.3); 
     border-radius: 14px; font-size: 1em; 
@@ -227,10 +227,10 @@
   .error-msg.show { display: block; }
 
   /* --- VOTES --- */
-  .vote-options { display: flex; flex-direction: column; gap: 12px; }
+  .vote-options { display: flex; flex-direction: column; gap: 10px; }
   .vote-options input[type="radio"] { display: none; }
   .vote-options label {
-    padding: 16px; 
+    padding: 15px; 
     border: 1px solid rgba(255, 255, 255, 0.3); 
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.1); 
@@ -240,7 +240,7 @@
   }
   .vote-options label:hover { background: rgba(255, 255, 255, 0.2); }
   .radio-custom {
-    width: 24px; height: 24px; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%;
+    width: 22px; height: 22px; border: 2px solid rgba(255,255,255,0.5); border-radius: 50%;
     margin-right: 15px; display: inline-block; position: relative; transition: all 0.3s;
   }
   .vote-options input[type="radio"]:checked + .radio-custom { 
@@ -260,11 +260,11 @@
 
   /* --- BOUTONS --- */
   button.action-btn {
-    width: 100%; padding: 18px; 
+    width: 100%; padding: 16px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
     color: #0f172a; 
-    border: none; border-radius: 16px; font-size: 1.15em; font-weight: 900;
-    cursor: pointer; margin-top: 25px; transition: all 0.3s;
+    border: none; border-radius: 16px; font-size: 1.1em; font-weight: 900;
+    cursor: pointer; margin-top: 20px; transition: all 0.3s;
     box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -276,76 +276,98 @@
     box-shadow: 0 10px 25px -5px rgba(24, 119, 242, 0.6); 
   }
 
-  /* --- ÉCRAN FINAL --- */
-  .final-content { text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-bottom: 20px; }
-  .final-content .icon { font-size: 4.5em; margin-bottom: 10px; animation: pop 1s infinite alternate; text-shadow: 0 10px 20px rgba(0,0,0,0.3);}
-  .final-content h2 { font-size: 2.2em; color: var(--gold-light); margin-bottom: 10px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
+  /* --- ÉCRAN FINAL (AJUSTÉ POUR TENIR SUR L'ÉCRAN) --- */
+  .final-content { 
+    text-align: center; 
+    height: 100%; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; /* Centre tout verticalement */
+    align-items: center; 
+    padding-bottom: 10px; 
+  }
+  /* Icône plus petite */
+  .final-content .icon { 
+    font-size: 3em; 
+    margin-bottom: 5px; 
+    animation: pop 1s infinite alternate; 
+    text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+  .final-content h2 { 
+    font-size: 1.8em; 
+    color: var(--gold-light); 
+    margin-bottom: 10px; 
+    font-weight: 900; 
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
   
+  /* Boîte de reçu plus compacte */
   .receipt-box {
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 20px;
-    padding: 25px 20px;
-    margin: 15px 0;
+    padding: 15px 15px; /* Réduit */
+    margin: 10px 0 15px 0; /* Réduit */
     width: 100%;
     box-shadow: 0 15px 35px rgba(0,0,0,0.2);
   }
   
-  .receipt-box p { font-size: 1.05em; color: #f8fafc; margin-bottom: 10px; line-height: 1.5; }
+  .receipt-box p { font-size: 0.95em; color: #f8fafc; margin-bottom: 5px; line-height: 1.4; }
   
   .receipt-amount { 
-    font-size: 2.2em; 
+    font-size: 1.8em; 
     font-weight: 900; 
     color: var(--gold-light); 
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
   }
   
   .receipt-number {
-    font-size: 1.2em;
+    font-size: 1.1em;
     font-weight: 800;
     color: #ffffff;
     background: rgba(0,0,0,0.2);
-    padding: 10px 15px;
+    padding: 8px 12px;
     border-radius: 10px;
     display: inline-block;
     letter-spacing: 1px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
   }
 
+  /* Avertissement plus compact */
   .receipt-warning { 
-    font-size: 0.85em; 
+    font-size: 0.8em; 
     color: #fca5a5; 
     margin-top: 5px; 
-    margin-bottom: 15px;
-    line-height: 1.5;
+    margin-bottom: 5px;
+    line-height: 1.4;
     text-align: left;
     background: rgba(239, 68, 68, 0.1);
-    padding: 12px;
+    padding: 10px;
     border-radius: 10px;
     border: 1px solid rgba(239, 68, 68, 0.3);
   }
 
   /* BOUTONS FINAUX */
   .final-btn {
-    display: block; width: 100%; padding: 18px; 
+    display: block; width: 100%; padding: 15px; 
     background: linear-gradient(135deg, var(--gold) 0%, #ca8a04 100%); 
-    color: #0f172a; border: none; border-radius: 16px; font-weight: 900; 
-    font-size: 1.1em; box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6); 
+    color: #0f172a; border: none; border-radius: 14px; font-weight: 900; 
+    font-size: 1.05em; box-shadow: 0 10px 25px -5px rgba(234, 179, 8, 0.6); 
     transition: all 0.3s; text-transform: uppercase;
     cursor: pointer;
   }
   .final-btn:active { transform: translateY(2px) scale(0.98); box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4); }
 
   .reset-btn {
-    display: block; width: 100%; padding: 15px; 
+    display: block; width: 100%; padding: 12px; /* Bouton plus petit */
     background: rgba(255, 255, 255, 0.1); 
     border: 1px solid rgba(255, 255, 255, 0.3); 
-    color: #ffffff; border-radius: 16px; font-weight: 700; 
-    font-size: 0.95em; transition: all 0.3s;
+    color: #ffffff; border-radius: 14px; font-weight: 700; 
+    font-size: 0.9em; transition: all 0.3s;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 10px; /* Moins d'espace */
   }
   .reset-btn:active { background: rgba(255, 255, 255, 0.2); transform: scale(0.98); }
 </style>
@@ -356,7 +378,7 @@
   
   <div class="header hidden" id="main-header">
     <div class="brand">
-      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="Logo" onerror="this.src='https://via.placeholder.com/50x50/ffffff/0f766e?text=M'">
+      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="Logo" onerror="this.src='https://via.placeholder.com/45x45/ffffff/0f766e?text=M'">
       <h1>MoraGain</h1>
     </div>
     <div class="compteur-container">
@@ -406,7 +428,7 @@
         <h2>Vote 1</h2> 
         <span class="gain-label">+1000 Ar</span>
       </div>
-      <p style="color:#e2e8f0; margin-bottom:15px; font-weight:600;">Quel opérateur préfères-tu ?</p>
+      <p style="color:#e2e8f0; margin-bottom:10px; font-weight:600;">Quel opérateur préfères-tu ?</p>
       <div class="vote-options">
         <label><input type="radio" name="vote1" value="Telma" onclick="clearVoteError('err-vote1')"><span class="radio-custom"></span> <span>Telma</span></label>
         <label><input type="radio" name="vote1" value="Orange" onclick="clearVoteError('err-vote1')"><span class="radio-custom"></span> <span>Orange</span></label>
@@ -422,7 +444,7 @@
         <h2>Vote 2</h2> 
         <span class="gain-label">+1000 Ar</span>
       </div>
-      <p style="color:#e2e8f0; margin-bottom:15px; font-weight:600;">Quel réseau social utilises-tu le plus ?</p>
+      <p style="color:#e2e8f0; margin-bottom:10px; font-weight:600;">Quel réseau social utilises-tu le plus ?</p>
       <div class="vote-options">
         <label><input type="radio" name="vote2" value="Facebook" onclick="clearVoteError('err-vote2')"><span class="radio-custom"></span> <span>Facebook</span></label>
         <label><input type="radio" name="vote2" value="WhatsApp" onclick="clearVoteError('err-vote2')"><span class="radio-custom"></span> <span>WhatsApp</span></label>
@@ -438,7 +460,7 @@
         <h2>Facebook</h2> 
         <span class="gain-label">+2000 Ar</span>
       </div>
-      <p style="margin-bottom:20px; color:#e2e8f0; font-size:1.05em; text-align:center; line-height:1.6;">
+      <p style="margin-bottom:15px; color:#e2e8f0; font-size:1.05em; text-align:center; line-height:1.5;">
         Suis notre page Facebook pour débloquer le gain final.
       </p>
       <button class="action-btn facebook-btn" onclick="suivrePage()">📘 Suivre la page</button>
@@ -462,10 +484,7 @@
           </div>
         </div>
         
-        <!-- Bouton Terminer (Valide le paiement) -->
         <button class="final-btn" onclick="alert('Votre demande a bien été prise en compte. Le paiement sera effectué dans 15 minutes. Vous pouvez fermer cette page.')">Terminer</button>
-        
-        <!-- Nouveau bouton Recommencer (Remet tout à zéro) -->
         <button class="reset-btn" onclick="recommencer()">🔄 J'ai fait une erreur, recommencer</button>
       </div>
     </div>
@@ -592,34 +611,26 @@ function suivrePage() {
   document.getElementById('btnJaiSuivi').style.display = 'block';
 }
 
-// Fonction pour tout réinitialiser
 function recommencer() {
   if(confirm("Voulez-vous vraiment recommencer ? Toutes vos informations seront effacées.")) {
-    // Remise à zéro des variables
     totalGains = 0;
     etapeActuelle = 0;
     numeroTelephoneSaisi = "";
     
-    // Remise à zéro de l'affichage
     document.getElementById('total').textContent = "0";
     document.getElementById('progress').style.width = "0%";
     
-    // Vider les champs
     document.getElementById('nom').value = "";
     document.getElementById('tel').value = "";
     document.getElementById('ville').value = "";
     
-    // Cacher l'en-tête
     document.getElementById('main-header').classList.add('hidden');
     document.getElementById('progress-container').classList.add('hidden');
     
-    // Cacher le bouton "Obtenir" sur la page Facebook
     document.getElementById('btnJaiSuivi').style.display = 'none';
     
-    // Décocher tous les votes
     document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
     
-    // Retourner à l'écran d'accueil (slide0)
     document.getElementById('slide5').classList.remove('active');
     document.getElementById('slide0').classList.add('active');
   }
