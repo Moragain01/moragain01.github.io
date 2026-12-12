@@ -45,10 +45,10 @@
     .app-container { border-radius: 24px; height: 90vh; }
   }
 
-  /* --- EN-TÊTE (Plus grand pour le logo) --- */
+  /* --- EN-TÊTE --- */
   .header {
     background: var(--gradient-main);
-    padding: 25px 20px 25px 20px; /* Espacement généreux */
+    padding: 25px 20px 25px 20px;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
     position: relative;
@@ -69,7 +69,7 @@
     margin-bottom: 15px;
   }
   .brand img {
-    width: 50px; /* Logo plus grand */
+    width: 50px;
     height: 50px;
     border-radius: 14px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
@@ -143,20 +143,19 @@
     transition: width 0.4s ease; border-radius: 10px;
   }
 
-  /* --- ZONE DES SLIDES (Ajustée pour ne pas étirer vers le bas) --- */
+  /* --- ZONE DES SLIDES --- */
   .slides-wrapper { 
     position: relative; 
     flex: 1; 
     overflow: hidden; 
     padding: 20px 0; 
-    /* On limite la hauteur pour que les boutons remontent */
     max-height: 550px; 
     margin: auto 0; 
   }
   
   .slide {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    padding: 10px 25px 20px 25px; /* On réduit le padding du bas */
+    padding: 10px 25px 20px 25px;
     opacity: 0; visibility: hidden;
     transform: translateX(40px); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     display: flex; flex-direction: column;
@@ -226,12 +225,12 @@
   .vote-error { color: var(--error); font-size: 0.9em; font-weight: 700; margin-top: 10px; text-align: center; display: none; }
   .vote-error.show { display: block; animation: pop 0.3s; }
 
-  /* --- BOUTONS (Remontés) --- */
+  /* --- BOUTONS --- */
   button.action-btn {
     width: 100%; padding: 16px; background: var(--gradient-main); color: #fff;
     border: none; border-radius: 14px; font-size: 1.1em; font-weight: 800;
     cursor: pointer; 
-    margin-top: 25px; /* Un espace fixe au-dessus du bouton au lieu de l'écraser en bas */
+    margin-top: 25px; 
     transition: all 0.2s;
     box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
   }
@@ -257,7 +256,8 @@
   
   <div class="header hidden" id="main-header">
     <div class="brand">
-      <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/50x50/ffffff/0f766e?text=M'">
+      <!-- Nom de l'image mis à jour ici -->
+      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="Logo" onerror="this.src='https://via.placeholder.com/50x50/ffffff/0f766e?text=M'">
       <h1>MoraGain</h1>
     </div>
     <div class="compteur-container">
@@ -273,7 +273,8 @@
   <div class="slides-wrapper">
     
     <div class="slide active welcome-slide" id="slide0">
-      <img src="logo.png" alt="MoraGain Logo" onerror="this.src='https://via.placeholder.com/160x160/0f766e/ffffff?text=Logo'">
+      <!-- Nom de l'image mis à jour ici aussi -->
+      <img src="Gemini_Generated_Image_658rq5658rq5658r.jpeg" alt="MoraGain Logo" onerror="this.src='https://via.placeholder.com/160x160/0f766e/ffffff?text=Logo'">
       <h1>MoraGain</h1>
       <p>Complète 4 étapes simples et gagne <strong>5000 Ar</strong> immédiatement.</p>
       <button class="action-btn" onclick="demarrer()" style="margin-top: 0;">Commencer</button>
