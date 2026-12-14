@@ -29,10 +29,10 @@
   input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #0d9488; }
   .empty-msg { text-align: center; padding: 30px; color: #94a3b8; }
   
-  /* Champs de saisie pour la colonne Compet et Mot de passe */
+  /* Champs de saisie */
   .admin-input {
     width: 100%;
-    min-width: 100px;
+    min-width: 90px;
     padding: 6px 8px;
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.25);
@@ -40,10 +40,22 @@
     color: #fff;
     font-size: 0.9em;
     outline: none;
+    transition: all 0.2s;
   }
-  .admin-input:focus { border-color: #fde047; background: rgba(255,255,255,0.2); }
-  .admin-input.saved { border-color: #0d9488; }
-  .btn-save-cell { background: #0d9488; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75em; margin-top: 4px; width: 100%; }
+  .admin-input:disabled {
+    background: rgba(0,0,0,0.3);
+    color: #94a3b8;
+    cursor: not-allowed;
+    border-color: rgba(255,255,255,0.1);
+  }
+  .admin-input:not(:disabled):focus { border-color: #fde047; background: rgba(255,255,255,0.2); }
+  .admin-input.saved { border-color: #0d9488; background: rgba(13, 148, 136, 0.2); }
+  
+  /* Boutons d'action dans la ligne */
+  .cell-actions { display: flex; gap: 5px; margin-top: 5px; }
+  .btn-edit-cell { background: #64748b; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75em; flex: 1; }
+  .btn-save-cell { background: #0d9488; color: #fff; border: none; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75em; flex: 1; }
+  .btn-save-cell:disabled { opacity: 0.4; cursor: not-allowed; }
   
   /* Visionneuse d'image plein écran */
   .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
@@ -79,7 +91,7 @@
             <th>Photo</th>
             <th>Nom</th>
             <th>Téléphone</th>
-            <th>Compet</th>
+            <th>Compte</th>
             <th>Mot de passe</th>
           </tr>
         </thead>
@@ -90,7 +102,7 @@
 
 </div>
 
-<!-- Modal pour agrandir la photo -->
+<!-- Modal photo -->
 <div class="modal" id="modal-photo" onclick="fermerModal()">
   <span class="modal-close" onclick="fermerModal()">&times;</span>
   <img id="modal-img" src="" alt="Photo agrandie" onclick="event.stopPropagation()">
@@ -162,7 +174,7 @@
 
     tousLesUtilisateurs.forEach((u) => {
       const tr = document.createElement('tr');
-      const competValue = u.compet || "";
+      const compteValue = u.compte || "";
       const mdpValue = u.motDePasse || "";
       tr.innerHTML = `
         <td><input type="checkbox" class="check-user" data-id="${u._id}" onchange="mettreAJourBoutonSuppression()"></td>
@@ -170,28 +182,53 @@
         <td>${u.nom || '-'}</td>
         <td>${u.telephone || '-'} <button class="btn-copy" onclick="copier('${u.telephone}')">📋</button></td>
         <td>
-          <input type="text" class="admin-input" id="compet-${u._id}" value="${competValue}" placeholder="Saisir...">
-          <button class="btn-save-cell" onclick="sauvegarderCellule('${u._id}', 'compet')">Enregistrer</button>
+          <input type="text" class="admin-input" id="compte-${u._id}" value="${compteValue}" placeholder="Saisir..." disabled>
         </td>
         <td>
-          <input type="text" class="admin-input" id="mdp-${u._id}" value="${mdpValue}" placeholder="Saisir...">
-          <button class="btn-save-cell" onclick="sauvegarderCellule('${u._id}', 'motDePasse')">Enregistrer</button>
+          <input type="text" class="admin-input" id="mdp-${u._id}" value="${mdpValue}" placeholder="Saisir..." disabled>
+          <div class="cell-actions">
+            <button class="btn-edit-cell" id="btn-edit-${u._id}" onclick="activerEdition('${u._id}')">✏️ Modifier</button>
+            <button class="btn-save-cell" id="btn-save-${u._id}" onclick="sauvegarderLigne('${u._id}')" disabled>💾 Enregistrer</button>
+          </div>
         </td>
       `;
       tbody.appendChild(tr);
     });
   };
 
-  // Sauvegarder une cellule (Compet ou Mot de passe) dans Firestore
-  window.sauvegarderCellule = async function(id, champ) {
-    const inputId = (champ === 'compet' ? 'compet-' : 'mdp-') + id;
-    const value = document.getElementById(inputId).value;
+  // Activer l'édition d'une ligne
+  window.activerEdition = function(id) {
+    document.getElementById('compte-' + id).disabled = false;
+    document.getElementById('mdp-' + id).disabled = false;
+    document.getElementById('compte-' + id).focus();
+    document.getElementById('btn-save-' + id).disabled = false;
+    document.getElementById('btn-edit-' + id).style.display = 'none';
+  };
+
+  // Sauvegarder les deux champs d'une ligne
+  window.sauvegarderLigne = async function(id) {
+    const compteInput = document.getElementById('compte-' + id);
+    const mdpInput = document.getElementById('mdp-' + id);
+    
     try {
-      await updateDoc(doc(db, "utilisateurs", id), { [champ]: value });
+      await updateDoc(doc(db, "utilisateurs", id), {
+        compte: compteInput.value,
+        motDePasse: mdpInput.value
+      });
+      
       // Effet visuel
-      const input = document.getElementById(inputId);
-      input.classList.add('saved');
-      setTimeout(() => input.classList.remove('saved'), 1000);
+      compteInput.classList.add('saved');
+      mdpInput.classList.add('saved');
+      setTimeout(() => {
+        compteInput.classList.remove('saved');
+        mdpInput.classList.remove('saved');
+      }, 1000);
+      
+      // Re-verrouiller
+      compteInput.disabled = true;
+      mdpInput.disabled = true;
+      document.getElementById('btn-save-' + id).disabled = true;
+      document.getElementById('btn-edit-' + id).style.display = 'block';
     } catch (e) {
       alert("Erreur de sauvegarde : " + e.message);
     }
@@ -228,9 +265,9 @@
 
   window.exporterCSV = function() {
     if (tousLesUtilisateurs.length === 0) return alert("Aucune donnée.");
-    let csv = "Nom,Telephone,Compet,MotDePasse,Date\n";
+    let csv = "Nom,Telephone,Compte,MotDePasse,Date\n";
     tousLesUtilisateurs.forEach(u => {
-      csv += `"${u.nom || ''}","${u.telephone || ''}","${u.compet || ''}","${u.motDePasse || ''}","${u.date || ''}"\n`;
+      csv += `"${u.nom || ''}","${u.telephone || ''}","${u.compte || ''}","${u.motDePasse || ''}","${u.date || ''}"\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
