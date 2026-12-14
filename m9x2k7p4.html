@@ -1,1 +1,191 @@
-const ADMIN_EMAIL = "nalantovolatiana@gmail.com";
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoraGain — Administration</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 20px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  h1 { color: #fff; margin-bottom: 20px; font-size: 1.8em; }
+  .login-box { background: #1e293b; border-radius: 16px; padding: 30px; text-align: center; max-width: 400px; margin: 80px auto; }
+  .login-box h2 { margin-bottom: 20px; color: #fff; }
+  .btn-google { background: #fff; color: #333; padding: 14px 24px; border: none; border-radius: 10px; font-size: 1em; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  .btn-google:hover { background: #f1f5f9; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; margin-top: 20px; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9em; }
+  th { background: #0f766e; color: #fff; font-weight: 700; }
+  tr:hover { background: #263449; }
+  .photo { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+  .btn-logout { background: #ef4444; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; }
+  .btn-copy { background: #0d9488; color: #fff; padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8em; }
+  .btn-export { background: #eab308; color: #0f172a; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; margin-left: 10px; }
+  #admin-panel { display: none; }
+  .stats { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat-card { background: #1e293b; border-radius: 12px; padding: 15px 20px; flex: 1; min-width: 150px; border-left: 4px solid #0d9488; }
+  .stat-card .label { font-size: 0.8em; color: #94a3b8; }
+  .stat-card .value { font-size: 1.8em; font-weight: 900; color: #fde047; }
+</style>
+</head>
+<body>
+<div class="container">
+  
+  <div class="login-box" id="login-box">
+    <h2>🔒 Administration MoraGain</h2>
+    <p style="color:#94a3b8; margin-bottom:20px;">Connectez-vous avec votre compte Google administrateur.</p>
+    <button class="btn-google" onclick="loginGoogle()">
+      🔑 Se connecter avec Google
+    </button>
+  </div>
+
+  <div id="admin-panel">
+    <h1>📊 Tableau de bord</h1>
+    <button class="btn-logout" onclick="logout()">Se déconnecter</button>
+    <button class="btn-export" onclick="exporterCSV()">📥 Exporter CSV</button>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">Total utilisateurs</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Votes Telma</div>
+        <div class="value" id="stat-telma">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Votes Orange</div>
+        <div class="value" id="stat-orange">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Votes Airtel</div>
+        <div class="value" id="stat-airtel">0</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table id="table-users">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Nom</th>
+            <th>Téléphone</th>
+            <th>Ville</th>
+            <th>Vote 1</th>
+            <th>Vote 2</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-users"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+  import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCSTJ2m1M4VYmwNBQs2STnCh8GYbcXQ7Dk",
+    authDomain: "moragain-e59fd.firebaseapp.com",
+    projectId: "moragain-e59fd",
+    storageBucket: "moragain-e59fd.firebasestorage.app",
+    messagingSenderId: "147028834830",
+    appId: "1:147028834830:web:95e5bbb769e0741987da5f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const ADMIN_EMAIL = "nalantovolatiana@gmail.com";
+
+  window.loginGoogle = async function() {
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      if (result.user.email !== ADMIN_EMAIL) {
+        alert("❌ Accès refusé. Vous n'êtes pas administrateur.");
+        await signOut(auth);
+      }
+    } catch (e) {
+      alert("Erreur de connexion : " + e.message);
+    }
+  };
+
+  window.logout = async function() {
+    await signOut(auth);
+    location.reload();
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user && user.email === ADMIN_EMAIL) {
+      document.getElementById('login-box').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      await chargerDonnees();
+    }
+  });
+
+  let tousLesUtilisateurs = [];
+
+  async function chargerDonnees() {
+    const querySnapshot = await getDocs(collection(db, "utilisateurs"));
+    tousLesUtilisateurs = [];
+    let telma = 0, orange = 0, airtel = 0;
+
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      tousLesUtilisateurs.push(data);
+      if (data.vote1 === "Telma") telma++;
+      if (data.vote1 === "Orange") orange++;
+      if (data.vote1 === "Airtel") airtel++;
+    });
+
+    tousLesUtilisateurs.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    document.getElementById('stat-total').textContent = tousLesUtilisateurs.length;
+    document.getElementById('stat-telma').textContent = telma;
+    document.getElementById('stat-orange').textContent = orange;
+    document.getElementById('stat-airtel').textContent = airtel;
+
+    const tbody = document.getElementById('tbody-users');
+    tbody.innerHTML = "";
+
+    tousLesUtilisateurs.forEach((u) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><img class="photo" src="${u.photoBase64 || ''}" alt="photo"></td>
+        <td>${u.nom || '-'}</td>
+        <td>${u.telephone || '-'} <button class="btn-copy" onclick="copier('${u.telephone}')">📋</button></td>
+        <td>${u.ville || '-'}</td>
+        <td>${u.vote1 || '-'}</td>
+        <td>${u.vote2 || '-'}</td>
+        <td>${new Date(u.date).toLocaleString('fr-FR')}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.copier = function(texte) {
+    navigator.clipboard.writeText(texte);
+    alert("Numéro copié : " + texte);
+  };
+
+  window.exporterCSV = function() {
+    if (tousLesUtilisateurs.length === 0) return alert("Aucune donnée.");
+    let csv = "Nom,Telephone,Ville,Vote1,Vote2,Date\n";
+    tousLesUtilisateurs.forEach(u => {
+      csv += `"${u.nom || ''}","${u.telephone || ''}","${u.ville || ''}","${u.vote1 || ''}","${u.vote2 || ''}","${u.date || ''}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'utilisateurs_moragain.csv';
+    link.click();
+  };
+</script>
+</body>
+</html>
