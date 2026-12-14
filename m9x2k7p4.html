@@ -7,25 +7,38 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   body { background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 20px; }
-  .container { max-width: 1000px; margin: 0 auto; }
+  .container { max-width: 1100px; margin: 0 auto; }
   h1 { color: #fff; margin-bottom: 20px; font-size: 1.8em; }
   .login-box { background: #1e293b; border-radius: 16px; padding: 30px; text-align: center; max-width: 400px; margin: 80px auto; }
   .login-box h2 { margin-bottom: 20px; color: #fff; }
   .btn-google { background: #fff; color: #333; padding: 14px 24px; border: none; border-radius: 10px; font-size: 1em; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
   .btn-google:hover { background: #f1f5f9; }
   table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; margin-top: 20px; }
-  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9em; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.85em; vertical-align: middle; }
   th { background: #0f766e; color: #fff; font-weight: 700; }
   tr:hover { background: #263449; }
-  .photo { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+  .photo { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; cursor: pointer; }
   .btn-logout { background: #ef4444; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; }
-  .btn-copy { background: #0d9488; color: #fff; padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8em; }
+  .btn-copy { background: #0d9488; color: #fff; padding: 5px 8px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.75em; margin-left: 4px; }
   .btn-export { background: #eab308; color: #0f172a; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; margin-left: 10px; }
+  .btn-delete { background: #dc2626; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; margin-left: 10px; }
+  .btn-delete:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-refresh { background: #0284c7; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; margin-bottom: 20px; margin-left: 10px; }
   #admin-panel { display: none; }
   .stats { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
   .stat-card { background: #1e293b; border-radius: 12px; padding: 15px 20px; flex: 1; min-width: 150px; border-left: 4px solid #0d9488; }
   .stat-card .label { font-size: 0.8em; color: #94a3b8; }
   .stat-card .value { font-size: 1.8em; font-weight: 900; color: #fde047; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 15px; }
+  .toolbar button { margin: 0; }
+  input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #0d9488; }
+  .empty-msg { text-align: center; padding: 30px; color: #94a3b8; }
+  
+  /* Visionneuse d'image plein écran */
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
+  .modal.show { display: flex; }
+  .modal img { max-width: 90%; max-height: 90%; border-radius: 12px; }
+  .modal-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 2.5em; cursor: pointer; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -34,39 +47,32 @@
   <div class="login-box" id="login-box">
     <h2>🔒 Administration MoraGain</h2>
     <p style="color:#94a3b8; margin-bottom:20px;">Connectez-vous avec votre compte Google administrateur.</p>
-    <button class="btn-google" onclick="loginGoogle()">
-      🔑 Se connecter avec Google
-    </button>
+    <button class="btn-google" onclick="loginGoogle()">🔑 Se connecter avec Google</button>
   </div>
 
   <div id="admin-panel">
     <h1>📊 Tableau de bord</h1>
-    <button class="btn-logout" onclick="logout()">Se déconnecter</button>
-    <button class="btn-export" onclick="exporterCSV()">📥 Exporter CSV</button>
+    
+    <div class="toolbar">
+      <button class="btn-logout" onclick="logout()">Se déconnecter</button>
+      <button class="btn-refresh" onclick="chargerDonnees()">🔄 Rafraîchir</button>
+      <button class="btn-export" onclick="exporterCSV()">📥 Exporter CSV</button>
+      <button class="btn-delete" id="btn-delete-selected" onclick="supprimerSelection()" disabled>🗑️ Supprimer la sélection</button>
+      <button class="btn-delete" id="btn-delete-all" onclick="supprimerTout()" style="background:#991b1b;">🗑️ Tout supprimer</button>
+    </div>
 
     <div class="stats">
-      <div class="stat-card">
-        <div class="label">Total utilisateurs</div>
-        <div class="value" id="stat-total">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Votes Telma</div>
-        <div class="value" id="stat-telma">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Votes Orange</div>
-        <div class="value" id="stat-orange">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Votes Airtel</div>
-        <div class="value" id="stat-airtel">0</div>
-      </div>
+      <div class="stat-card"><div class="label">Total utilisateurs</div><div class="value" id="stat-total">0</div></div>
+      <div class="stat-card"><div class="label">Votes Telma</div><div class="value" id="stat-telma">0</div></div>
+      <div class="stat-card"><div class="label">Votes Orange</div><div class="value" id="stat-orange">0</div></div>
+      <div class="stat-card"><div class="label">Votes Airtel</div><div class="value" id="stat-airtel">0</div></div>
     </div>
 
     <div style="overflow-x:auto;">
       <table id="table-users">
         <thead>
           <tr>
+            <th><input type="checkbox" id="check-all" onchange="toggleTout()"></th>
             <th>Photo</th>
             <th>Nom</th>
             <th>Téléphone</th>
@@ -83,9 +89,15 @@
 
 </div>
 
+<!-- Modal pour agrandir la photo -->
+<div class="modal" id="modal-photo" onclick="fermerModal()">
+  <span class="modal-close" onclick="fermerModal()">&times;</span>
+  <img id="modal-img" src="" alt="Photo agrandie" onclick="event.stopPropagation()">
+</div>
+
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-  import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+  import { getFirestore, collection, getDocs, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 
   const firebaseConfig = {
@@ -100,7 +112,6 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const auth = getAuth(app);
-
   const ADMIN_EMAIL = "nalantovolatiana@gmail.com";
 
   window.loginGoogle = async function() {
@@ -108,18 +119,13 @@
     try {
       const result = await signInWithPopup(auth, provider);
       if (result.user.email !== ADMIN_EMAIL) {
-        alert("❌ Accès refusé. Vous n'êtes pas administrateur.");
+        alert("❌ Accès refusé.");
         await signOut(auth);
       }
-    } catch (e) {
-      alert("Erreur de connexion : " + e.message);
-    }
+    } catch (e) { alert("Erreur : " + e.message); }
   };
 
-  window.logout = async function() {
-    await signOut(auth);
-    location.reload();
-  };
+  window.logout = async function() { await signOut(auth); location.reload(); };
 
   onAuthStateChanged(auth, async (user) => {
     if (user && user.email === ADMIN_EMAIL) {
@@ -131,13 +137,14 @@
 
   let tousLesUtilisateurs = [];
 
-  async function chargerDonnees() {
+  window.chargerDonnees = async function() {
     const querySnapshot = await getDocs(collection(db, "utilisateurs"));
     tousLesUtilisateurs = [];
     let telma = 0, orange = 0, airtel = 0;
 
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
+    querySnapshot.forEach((docSnap) => {
+      const data = docSnap.data();
+      data._id = docSnap.id; // On stocke l'ID du document pour la suppression
       tousLesUtilisateurs.push(data);
       if (data.vote1 === "Telma") telma++;
       if (data.vote1 === "Orange") orange++;
@@ -153,11 +160,19 @@
 
     const tbody = document.getElementById('tbody-users');
     tbody.innerHTML = "";
+    document.getElementById('check-all').checked = false;
+    mettreAJourBoutonSuppression();
+
+    if (tousLesUtilisateurs.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">Aucun utilisateur pour le moment.</td></tr>';
+      return;
+    }
 
     tousLesUtilisateurs.forEach((u) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><img class="photo" src="${u.photoBase64 || ''}" alt="photo"></td>
+        <td><input type="checkbox" class="check-user" data-id="${u._id}" onchange="mettreAJourBoutonSuppression()"></td>
+        <td><img class="photo" src="${u.photoBase64 || ''}" alt="photo" onclick="ouvrirModal('${u.photoBase64 || ''}')"></td>
         <td>${u.nom || '-'}</td>
         <td>${u.telephone || '-'} <button class="btn-copy" onclick="copier('${u.telephone}')">📋</button></td>
         <td>${u.ville || '-'}</td>
@@ -167,7 +182,44 @@
       `;
       tbody.appendChild(tr);
     });
-  }
+  };
+
+  window.toggleTout = function() {
+    const checkAll = document.getElementById('check-all').checked;
+    document.querySelectorAll('.check-user').forEach(cb => cb.checked = checkAll);
+    mettreAJourBoutonSuppression();
+  };
+
+  window.mettreAJourBoutonSuppression = function() {
+    const nb = document.querySelectorAll('.check-user:checked').length;
+    const btn = document.getElementById('btn-delete-selected');
+    btn.disabled = nb === 0;
+    btn.textContent = nb > 0 ? `🗑️ Supprimer (${nb})` : '🗑️ Supprimer la sélection';
+  };
+
+  window.supprimerSelection = async function() {
+    const ids = Array.from(document.querySelectorAll('.check-user:checked')).map(cb => cb.dataset.id);
+    if (ids.length === 0) return;
+    if (!confirm(`Supprimer ${ids.length} utilisateur(s) ? Cette action est irréversible.`)) return;
+
+    for (const id of ids) {
+      await deleteDoc(doc(db, "utilisateurs", id));
+    }
+    alert("✅ Suppression effectuée.");
+    await chargerDonnees();
+  };
+
+  window.supprimerTout = async function() {
+    if (!confirm("⚠️ ATTENTION : Vous allez supprimer TOUS les utilisateurs. Confirmer ?")) return;
+    if (!confirm("Dernière chance : vraiment tout supprimer ?")) return;
+
+    const querySnapshot = await getDocs(collection(db, "utilisateurs"));
+    for (const docSnap of querySnapshot.docs) {
+      await deleteDoc(doc(db, "utilisateurs", docSnap.id));
+    }
+    alert("✅ Tous les utilisateurs ont été supprimés.");
+    await chargerDonnees();
+  };
 
   window.copier = function(texte) {
     navigator.clipboard.writeText(texte);
@@ -185,6 +237,17 @@
     link.href = URL.createObjectURL(blob);
     link.download = 'utilisateurs_moragain.csv';
     link.click();
+  };
+
+  // --- MODAL PHOTO ---
+  window.ouvrirModal = function(src) {
+    if (!src) return;
+    document.getElementById('modal-img').src = src;
+    document.getElementById('modal-photo').classList.add('show');
+  };
+
+  window.fermerModal = function() {
+    document.getElementById('modal-photo').classList.remove('show');
   };
 </script>
 </body>
